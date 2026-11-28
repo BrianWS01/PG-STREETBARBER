@@ -204,7 +204,7 @@
       align-self: stretch;
       overflow: hidden;
     }
-    .stb-photo img {
+    .stb-photo > img {
       position: absolute;
       left: 50%;
       bottom: 0;
@@ -220,21 +220,47 @@
       top: 10px;
       left: 10px;
       z-index: 2;
-      width: 46px;
-      height: 46px;
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #ff2a2a, var(--red) 60%, #8a0000);
+      background: #000;
       box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.6), 0 4px 12px rgba(0, 0, 0, 0.6);
       display: grid;
       place-items: center;
-      font-family: Georgia, 'Times New Roman', serif;
-      font-weight: 900;
-      font-size: 17px;
-      letter-spacing: -0.5px;
-      color: #fff;
-      -webkit-text-stroke: 1px #000;
-      paint-order: stroke fill;
-      text-shadow: 1px 1px 0 #000;
+    }
+    /* variação com foto inteira (Combo Nevou + Luzes) */
+    .stb-photo--cover > img {
+      left: 0;
+      top: 0;
+      transform: none;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 62% 30%;
+      filter: none;
+    }
+    .stb-photo--cover::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 70%, rgba(0, 0, 0, 0.6));
+    }
+    /* logo no card do site oficial */
+    .card-img--logo {
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 50% 50%, #2a0000, #0a0a0a 70%);
+    }
+    .card-img--logo img {
+      position: static;
+      width: 74%;
+      height: auto;
+      object-fit: contain;
+    }
+    .stb-seal img {
+      width: 100%;
+      height: auto;
+      display: block;
     }
 
     .stb-info {
@@ -345,7 +371,7 @@
       .stb-title { font-size: 18px; }
       .stb-lead { font-size: 12px; }
       .stb-list li { font-size: 12.5px; }
-      .stb-seal { width: 52px; height: 52px; font-size: 19px; }
+      .stb-seal { width: 66px; height: 66px; }
     }
     .banner-cta {
       display: block;
@@ -372,6 +398,7 @@
     .pill {
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 14px;
       min-height: 60px;
       padding: 12px 18px;
@@ -439,10 +466,10 @@
     <nav class="links" aria-label="Links da Street Barbershop">
 
       <!-- 1. MÉTODO STB -->
-      <a class="banner" href="./">
+      <a class="banner" href="https://pay.kiwify.com.br/8R83zaa" target="_blank" rel="noopener">
         <div class="stb">
           <div class="stb-photo">
-            <span class="stb-seal" aria-hidden="true">STB</span>
+            <span class="stb-seal" aria-hidden="true"><img src="./stb-logo.webp" width="400" height="400" alt=""></span>
             <img src="./henrique-sem-fundo.webp" width="700" height="1000" alt="Henrique Santos">
           </div>
 
@@ -467,22 +494,36 @@
       </a>
 
       <!-- 2. COMBO NEVOU + LUZES -->
-      <a class="card" target="_blank" rel="noopener"
-        href="https://wa.me/5511955506042?text=Oi!%20Quero%20agendar%20o%20Combo%20Nevou%20%2B%20Luzes.">
-        <div class="card-img">
-          <img src="./cortes/Corte 1  (2).jpg" alt="" style="object-position: center 35%;">
+      <a class="banner" href="https://pay.kiwify.com.br/hybSTCn" target="_blank" rel="noopener">
+        <div class="stb">
+          <div class="stb-photo stb-photo--cover">
+            <img src="./combo-nevou-luzes.jpg" width="720" height="963" alt="Clientes com nevou e luzes feitos na STB">
+          </div>
+
+          <div class="stb-info">
+            <p class="stb-kicker"><span>Combo STB</span></p>
+            <h2 class="stb-title">
+              Nevou <em>+ Luzes</em>
+            </h2>
+            <svg class="stb-swoosh" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M2 4 Q100 14 198 2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+            </svg>
+            <p class="stb-lead">Muda o visual de vez:</p>
+            <ul class="stb-list">
+              <li>Nevou: platinado no tom certo.</li>
+              <li>Luzes que dão brilho e movimento.</li>
+              <li>Feito pelo time da STB.</li>
+              <li>Agendamento direto no WhatsApp.</li>
+            </ul>
+          </div>
         </div>
-        <div class="card-body">
-          <h2 class="card-title">Combo Nevou + Luzes</h2>
-          <p class="card-desc">Descoloração e luzes feitas pelo time STB.</p>
-          <span class="card-cta">Agendar no WhatsApp →</span>
-        </div>
+        <span class="banner-cta">Quero agendar meu combo →</span>
       </a>
 
       <!-- 3. SITE OFICIAL DA BARBEARIA -->
-      <a class="card" href="#" data-pending="site">
-        <div class="card-img">
-          <img src="./FACHADA 1.jpg" alt="" style="object-position: center center;">
+      <a class="card" href="./site/">
+        <div class="card-img card-img--logo">
+          <img src="./stb-logo.webp" width="400" height="400" alt="Logo STB">
         </div>
         <div class="card-body">
           <h2 class="card-title">Site oficial da barbearia</h2>
@@ -493,7 +534,7 @@
 
       <!-- 4. ASSESSORIA HENRIQUE SANTOS -->
       <a class="card" target="_blank" rel="noopener"
-        href="https://wa.me/5511955506042?text=Oi%20Henrique!%20Quero%20saber%20mais%20sobre%20a%20assessoria.">
+        href="https://wa.me/5511916041757?text=Oi!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20a%20assessoria%20Henrique%20Santos.">
         <div class="card-img">
           <img src="./henrique-retrato.jpg" alt="" style="object-position: center 25%;">
         </div>

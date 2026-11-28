@@ -10,6 +10,7 @@ export default defineConfig({
       input: {
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
         links: fileURLToPath(new URL('./links.html', import.meta.url)),
+        site: fileURLToPath(new URL('./site/index.html', import.meta.url)),
       },
     },
   },

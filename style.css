@@ -2335,3 +2335,10 @@ button.course-thumb-overlay {
 button.course-thumb-overlay:focus-visible { outline: 3px solid var(--color-accent); outline-offset: -3px; }
 .course-thumb-wrap.is-playing .course-thumb-overlay { display: none; }
 .course-thumb-play { padding-left: 4px; color: #fff; }
+
+/* Botão dourado no menu: o .nav a deixava o texto cinza em cima do dourado */
+.nav a.btn-gold,
+.nav a.btn-gold:hover {
+  color: #000 !important;
+  font-weight: 900;
+}

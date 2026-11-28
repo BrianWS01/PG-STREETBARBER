@@ -7,7 +7,7 @@ const barbers = [
     role: "Fade & Navalhado",
     exp: "Especialista STB",
     desc: "Técnica de alta precisão em degradê militar, fade navalhado limpo e acabamento milimétrico com padrão Street Barbershop.",
-    img: "./BARBEIRO SOLANO.jpg",
+    img: new URL("./BARBEIRO SOLANO.jpg", import.meta.url).href,
     pos: "center 32%",
     pip: "♠"
   },
@@ -16,7 +16,7 @@ const barbers = [
     role: "Cortes Urbanos & Visagismo",
     exp: "Especialista STB",
     desc: "Especialista em visagismo moderno, freestyle, texturização e as principais tendências de cortes urbanos da cena.",
-    img: "./BARBEIRO RYAN.jpg",
+    img: new URL("./BARBEIRO RYAN.jpg", import.meta.url).href,
     pos: "center 32%",
     pip: "♥"
   },
@@ -25,7 +25,7 @@ const barbers = [
     role: "Barboterapia & Fade Clássico",
     exp: "Master Barber STB",
     desc: "Referência em barboterapia completa, alinhamento de barba com toalha quente e cortes clássicos e modernos de alto padrão.",
-    img: "./BARBEIRO MIRTAO.jpg",
+    img: new URL("./BARBEIRO MIRTAO.jpg", import.meta.url).href,
     pos: "center 48%",
     pip: "♦"
   },
@@ -34,7 +34,7 @@ const barbers = [
     role: "Visagismo & Pigmentação",
     exp: "Especialista STB",
     desc: "Domínio em pigmentação capilar, harmonização de barba e técnicas sob medida para valorizar o perfil de cada cliente.",
-    img: "./BARBEIRO MATHEUS.jpg",
+    img: new URL("./BARBEIRO MATHEUS.jpg", import.meta.url).href,
     pos: "center 32%",
     pip: "♣"
   },
@@ -43,7 +43,7 @@ const barbers = [
     role: "Texturização & Freestyle",
     exp: "Especialista STB",
     desc: "Cortes de impacto com linhas geométricas afiadas, freestyle autoral e domínio refinado em tesoura e navalha.",
-    img: "./BARBEIRO FOSSA.jpg",
+    img: new URL("./BARBEIRO FOSSA.jpg", import.meta.url).href,
     pos: "center 34%",
     pip: "♠"
   },
@@ -52,7 +52,7 @@ const barbers = [
     role: "Design de Barba & Cortes Clássicos",
     exp: "Master Barber STB",
     desc: "Especialista em barbas esculpidas, navalha tradicional e atendimento de excelência com padrão executivo.",
-    img: "./BARBEIRO CARLÃO.jpg",
+    img: new URL("./BARBEIRO CARLÃO.jpg", import.meta.url).href,
     pos: "center 38%",
     pip: "♦"
   }
