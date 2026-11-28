@@ -6,10 +6,10 @@ export default defineConfig({
   base: process.env.GITHUB_ACTIONS === 'true' ? '/PG-STREETBARBER/' : '/',
   build: {
     rollupOptions: {
-      // Páginas publicadas: landing do curso + página de links (bio)
+      // Páginas publicadas: links (home), landing do curso e site da barbearia
       input: {
-        main: fileURLToPath(new URL('./index.html', import.meta.url)),
-        links: fileURLToPath(new URL('./links.html', import.meta.url)),
+        main: fileURLToPath(new URL('./index.html', import.meta.url)),      // página de links (home)
+        curso: fileURLToPath(new URL('./curso.html', import.meta.url)),     // landing do curso
         site: fileURLToPath(new URL('./site/index.html', import.meta.url)),
       },
     },
