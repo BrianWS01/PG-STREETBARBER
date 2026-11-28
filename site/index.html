@@ -22,6 +22,54 @@
     .site-hero .hero-facts { justify-content: center; }
     .site-logo { width: 120px; height: 120px; margin: 0 auto 1.5rem; display: block; border-radius: 50%;
       box-shadow: 0 0 0 3px rgba(0,0,0,.6), 0 10px 40px rgba(212,0,0,.45); }
+    /* ---------- seção TIME STB ---------- */
+    .time-stb { position: relative; padding: 5rem 0; overflow: hidden;
+      background: radial-gradient(ellipse 60% 70% at 15% 50%, rgba(212, 0, 0, 0.22), transparent 70%), #070707; }
+    .time-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 3.5rem; align-items: center; }
+    .time-photo { position: relative; margin: 0; border-radius: 22px; padding: 6px;
+      background: linear-gradient(160deg, #ff2a2a, #6a0000 55%, #d4af37); box-shadow: 0 25px 70px rgba(212, 0, 0, 0.35); }
+    .time-photo-frame { position: relative; width: 100%; padding-top: 112%; border-radius: 17px; overflow: hidden; }
+    .time-photo-frame img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none;
+      object-fit: cover; object-position: center 72%; }
+    .time-chip { position: absolute; padding: 9px 14px; border-radius: 999px; background: rgba(8, 8, 8, 0.88);
+      border: 1px solid rgba(212, 175, 55, 0.6); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 800;
+      font-size: 12px; letter-spacing: .5px; white-space: nowrap; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5); }
+    .time-chip--top { top: 18px; left: -14px; transform: rotate(-4deg); }
+    .time-chip--bottom { bottom: 22px; right: -12px; transform: rotate(3deg); background: #d40000; border-color: #ff5a5a; }
+    .time-label { display: inline-block; margin-bottom: 1rem; color: #d4af37; font-family: 'Montserrat', sans-serif;
+      font-weight: 900; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; }
+    .time-title { margin: 0 0 1rem; font-family: 'Montserrat', sans-serif; font-weight: 900; text-transform: uppercase;
+      font-size: clamp(28px, 4vw, 44px); line-height: 1.05; color: #fff; }
+    .time-lead { margin: 0 0 1.75rem; color: #c9c9c9; font-size: 16px; line-height: 1.6; max-width: 34rem; }
+    .time-metas { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 30rem; }
+    .time-metas li { position: relative; padding: 14px 8px 12px; text-align: center; border-radius: 14px;
+      background: linear-gradient(180deg, #1a0606, #0d0d0d); border: 1px solid #3a0d0d; }
+    .time-metas li:last-child { border-color: #d4af37; box-shadow: 0 0 22px rgba(212, 175, 55, 0.25); }
+    .time-metas strong { display: block; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 30px; line-height: 1; color: #fff; }
+    .time-metas li:last-child strong { color: #f1d36e; }
+    .time-metas span { display: block; margin-top: 6px; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: #9a9a9a; }
+    .time-stats { list-style: none; margin: 0 0 2rem; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; color: #bdbdbd; font-size: 14px; }
+    .time-stats li { display: flex; align-items: center; gap: 6px; }
+    .time-stats li + li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #d40000; margin-right: 12px; }
+    .time-stats strong { color: #d4af37; font-size: 16px; }
+    .time-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+    @media (max-width: 900px) {
+      .time-stb { padding: 3.5rem 0; }
+      .time-grid { grid-template-columns: 1fr; gap: 2.25rem; }
+      .time-photo { max-width: 26rem; margin: 0 auto; width: calc(100% - 20px); }
+      .time-text { text-align: center; }
+      .time-lead, .time-metas { margin-left: auto; margin-right: auto; }
+      .time-stats, .time-ctas { justify-content: center; }
+      .time-stats li + li::before { display: none; }
+      .time-ctas .btn { flex: 1 1 100%; }
+      .time-chip--top { left: -8px; }
+      .time-chip--bottom { right: -8px; }
+    }
+    .kids-head { margin-top: 4.5rem; text-align: center; }
+    .kids-badge { display: inline-block; margin-bottom: .75rem; padding: 7px 16px; border-radius: 999px;
+      background: #d40000; color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 12px;
+      letter-spacing: 2px; text-transform: uppercase; box-shadow: 0 0 24px rgba(212, 0, 0, .45); }
+    .kids-gallery { margin-top: 2rem; }
     .site-cta { text-align: center; }
     /* frase do novo layout na foto da recepção (sempre visível) */
     .layout-2027 { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 3;
@@ -29,8 +77,6 @@
       font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 13px; letter-spacing: 1.5px;
       text-transform: uppercase; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55); pointer-events: none; }
     .atmos-main:hover .layout-2027 { opacity: 0; transition: opacity .3s; }
-    /* 10 cortes: 2 linhas de 5 no computador */
-    @media (min-width: 1025px) { .client-gallery { grid-template-columns: repeat(5, 1fr); } }
     /* bloco de agendamento pelo app */
     .app-box { max-width: 560px; margin: 0 auto; padding: 22px 16px; border-radius: 18px;
       background: #0d0d0d; border: 1px solid #222; }
@@ -63,6 +109,7 @@
       <div class="container header-inner">
         <a href="../" class="logo" style="text-decoration:none; color:#fff;">STREET <span>BARBERSHOP</span></a>
         <nav class="nav">
+          <a href="#time">Time</a>
           <a href="#barbers">Barbeiros</a>
           <a href="#clients">Cortes</a>
           <a href="#location">Localização</a>
@@ -87,6 +134,42 @@
           <div class="hero-ctas hero-ctas-anim">
             <a href="#agendar" class="btn btn-gold btn-pulse">AGENDAR MEU HORÁRIO</a>
             <a href="#clients" class="btn btn-outline">Ver nossos cortes</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIME STB -->
+    <section id="time" class="time-stb">
+      <div class="container time-grid">
+        <figure class="time-photo reveal-left">
+          <div class="time-photo-frame">
+            <img src="../time-stb.jpg" width="900" height="1506" alt="Time da Street Barbershop comemorando as metas com o Henrique" loading="lazy">
+          </div>
+          <span class="time-chip time-chip--top">Meta batida, placa na mão</span>
+          <span class="time-chip time-chip--bottom">Família STB</span>
+        </figure>
+
+        <div class="time-text reveal-right">
+          <span class="time-label">Time completo</span>
+          <h2 class="time-title">Ninguém <span class="text-red">cresce sozinho</span></h2>
+          <p class="time-lead">Por trás de cada cadeira tem um time inteiro: barbeiros, recepção e o Henrique puxando a frente. Aqui meta tem nome e data, e quem bate é comemorado na frente de todo mundo, com placa e presente.</p>
+
+          <ul class="time-metas" aria-label="Metas de faturamento comemoradas pelo time">
+            <li><strong>5K</strong><span>primeira placa</span></li>
+            <li><strong>10K</strong><span>subiu de nível</span></li>
+            <li><strong>15K</strong><span>elite STB</span></li>
+          </ul>
+
+          <ul class="time-stats">
+            <li><strong>7</strong> barbeiros</li>
+            <li><strong>7</strong> dias por semana</li>
+            <li><strong>1</strong> padrão STB</li>
+          </ul>
+
+          <div class="time-ctas">
+            <a href="#barbers" class="btn btn-outline">Conhecer os barbeiros</a>
+            <a href="#agendar" class="btn btn-gold">Agendar com o time →</a>
           </div>
         </div>
       </div>
@@ -168,6 +251,75 @@
             <img src="../cortes/Corte 1  (10).jpg" alt="Luzes - Street Barbershop" style="object-position: center 60%;">
             <div class="client-overlay">
               <span class="client-tag">LUZES</span>
+            </div>
+          </div>
+          <div class="client-item">
+            <img src="../cortes/Corte 1  (11).jpg" alt="Cabelo e barba - Street Barbershop" style="object-position: center 55%;">
+            <div class="client-overlay">
+              <span class="client-tag">CABELO + BARBA</span>
+            </div>
+          </div>
+          <div class="client-item">
+            <img src="../cortes/Corte 1  (12).jpg" alt="Mullet - Street Barbershop" style="object-position: center 60%;">
+            <div class="client-overlay">
+              <span class="client-tag">MULLET</span>
+            </div>
+          </div>
+          <div class="client-item">
+            <img src="../cortes/Corte 1  (13).jpg" alt="Nuca platinada - Street Barbershop" style="object-position: center 55%;">
+            <div class="client-overlay">
+              <span class="client-tag">NUCA PLATINADA</span>
+            </div>
+          </div>
+          <div class="client-item">
+            <img src="../cortes/Corte 1  (14).jpg" alt="Barba lenhador - Street Barbershop" style="object-position: 30% 45%;">
+            <div class="client-overlay">
+              <span class="client-tag">BARBA LENHADOR</span>
+            </div>
+          </div>
+          <div class="client-item">
+            <img src="../cortes/Corte 1  (15).jpg" alt="Luzes com degradê - Street Barbershop" style="object-position: center 50%;">
+            <div class="client-overlay">
+              <span class="client-tag">LUZES + DEGRADÊ</span>
+            </div>
+          </div>
+          <div class="client-item">
+            <img src="../cortes/Corte 1  (16).jpg" alt="Mullet texturizado - Street Barbershop" style="object-position: center 55%;">
+            <div class="client-overlay">
+              <span class="client-tag">MULLET TEXTURIZADO</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CORTES KIDS -->
+        <div class="kids-head reveal">
+          <span class="kids-badge">Cortes Kids</span>
+          <h3 class="subsection-title text-center">Estilo desde <span class="text-red">pequeno</span></h3>
+          <p class="section-subtitle text-center">Paciência, capa de herói e o mesmo capricho de sempre. Pode trazer a criançada.</p>
+        </div>
+        <div class="client-gallery reveal-stagger kids-gallery">
+          <div class="client-item">
+            <img src="../cortes/kids-1.jpg" alt="Corte infantil social - Street Barbershop" style="object-position: center 75%;">
+            <div class="client-overlay">
+              <span class="client-tag">SOCIAL KIDS</span>
+            </div>
+          </div>
+          <div class="client-item">
+            <img src="../cortes/kids-2.jpg" alt="Corte infantil cacheado com degradê - Street Barbershop" style="object-position: 45% 45%;">
+            <div class="client-overlay">
+              <span class="client-tag">CACHEADO + FADE</span>
+            </div>
+          </div>
+          <div class="client-item">
+            <img src="../cortes/kids-3.jpg" alt="Corte infantil com desenho - Street Barbershop" style="object-position: center 45%;">
+            <div class="client-overlay">
+              <span class="client-tag">DESENHO NA LATERAL</span>
+            </div>
+          </div>
+          <div class="client-item">
+            <img src="../cortes/kids-4.jpg" alt="Corte infantil mullet com risco - Street Barbershop" style="object-position: center 40%;">
+            <div class="client-overlay">
+              <span class="client-tag">MULLET + RISCO</span>
             </div>
           </div>
         </div>
