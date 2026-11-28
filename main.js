@@ -1,12 +1,12 @@
 /* =============================================
-   BARBERS DATA — 7 barbeiros da Street Barbershop
+   BARBERS DATA — 7 barbeiros da STB Street Barbershop
    ============================================= */
 const barbers = [
   {
     name: "Solano",
     role: "Fade & Navalhado",
     exp: "Especialista STB",
-    desc: "Técnica de alta precisão em degradê militar, fade navalhado limpo e acabamento milimétrico com padrão Street Barbershop.",
+    desc: "Técnica de alta precisão em degradê militar, fade navalhado limpo e acabamento milimétrico com padrão STB Street Barbershop.",
     img: new URL("./BARBEIRO SOLANO.jpg", import.meta.url).href,
     pos: "center 32%",
     pip: "♠"
@@ -60,7 +60,7 @@ const barbers = [
     name: "Yago",
     role: "Cortes Modernos & Luzes",
     exp: "Especialista STB",
-    desc: "Cortes modernos, luzes e platinado com acabamento no padrão Street Barbershop.",
+    desc: "Cortes modernos, luzes e platinado com acabamento no padrão STB Street Barbershop.",
     img: new URL("./BARBEIRO YAGO.jpg", import.meta.url).href,
     pos: "center 30%",
     pip: "♣"
@@ -96,7 +96,7 @@ function renderBarbers() {
           <span class="card-pip tl">${b.pip}<br>${b.exp}</span>
           <span class="card-pip br">${b.pip}<br>${b.exp}</span>
           <span class="card-back-icon">✂️</span>
-          <div class="card-back-logo">Street<br>Barbershop</div>
+          <div class="card-back-logo">STB<br>Street<br>Barbershop</div>
         </div>
 
       </div>
@@ -352,7 +352,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }, 100);
 
-  console.log('🔥 Street Barbershop — 7 cartas carregadas');
+  console.log('🔥 STB Street Barbershop — 7 cartas carregadas');
 });
 
 /* =========================================
