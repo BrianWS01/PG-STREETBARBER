@@ -70,6 +70,102 @@
       background: #d40000; color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 12px;
       letter-spacing: 2px; text-transform: uppercase; box-shadow: 0 0 24px rgba(212, 0, 0, .45); }
     .kids-gallery { margin-top: 2rem; }
+    /* ---------- MODAL Corte Ilimitado ---------- */
+    .promo { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 20px; overflow-y: auto; }
+    .promo[hidden] { display: none !important; }
+    .promo-fundo { position: fixed; inset: 0; background: rgba(0, 0, 0, .8); backdrop-filter: blur(4px); opacity: 0; transition: opacity .25s; }
+    .promo-card { position: relative; width: 100%; max-width: 380px; margin-top: 48px; padding: 60px 22px 20px; border: 3px solid #ffd400; border-radius: 26px; text-align: center;
+      background: radial-gradient(ellipse 120% 70% at 50% 0%, #2a0000 0%, #050505 60%); box-shadow: 0 0 0 6px rgba(212,0,0,.25), 0 0 60px rgba(212,0,0,.55);
+      transform: translateY(20px) scale(.96); opacity: 0; transition: transform .3s cubic-bezier(.2,1.2,.4,1), opacity .25s; }
+    .promo.aberto .promo-fundo { opacity: 1; }
+    .promo.aberto .promo-card { transform: none; opacity: 1; }
+    .promo-logo { position: absolute; top: -48px; left: 50%; transform: translateX(-50%); width: 96px; height: 96px; border-radius: 50%;
+      box-shadow: 0 0 0 4px #050505, 0 8px 30px rgba(212,0,0,.6); }
+    .promo-x { position: absolute; top: 10px; right: 12px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(255,255,255,.08);
+      color: #fff; font-size: 24px; line-height: 1; cursor: pointer; }
+    .promo-x:hover { background: rgba(255,255,255,.18); }
+    .promo-titulo { margin: 0; font-family: 'Montserrat', sans-serif; font-weight: 900; font-style: italic; text-transform: uppercase;
+      color: #fff; font-size: 52px; line-height: 1; letter-spacing: -1px; }
+    .promo-faixa { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 10px auto 0; padding: 8px 18px; border-radius: 14px;
+      background: linear-gradient(180deg, #ff2a2a, #b30000); box-shadow: 0 8px 26px rgba(212,0,0,.6), inset 0 1px 0 rgba(255,255,255,.3); transform: skewX(-6deg); }
+    .promo-faixa span { color: #ffd400; font-size: 40px; letter-spacing: 0; text-shadow: 0 2px 0 #7a0000; }
+    .promo-apartir { display: flex; align-items: center; gap: 12px; margin: 18px 0 10px; color: #fff; font-family: 'Montserrat', sans-serif;
+      font-weight: 900; font-style: italic; font-size: 18px; text-transform: uppercase; }
+    .promo-apartir::before, .promo-apartir::after { content: ''; flex: 1; height: 3px; border-radius: 3px; background: linear-gradient(90deg, transparent, #ffd400); }
+    .promo-apartir::after { transform: scaleX(-1); }
+    .promo-preco, .preco-grande { display: flex; align-items: flex-start; justify-content: center; font-family: 'Montserrat', sans-serif; font-weight: 900; color: #fff; line-height: .9; }
+    .promo-preco { padding: 14px 10px 18px; border: 3px solid #ffd400; border-radius: 20px; background: #000; box-shadow: inset 0 -6px 0 #d40000; }
+    .promo-preco .rs, .preco-grande .rs { font-size: 26px; font-style: italic; margin: 12px 6px 0 0; }
+    .promo-preco .int, .preco-grande .int { font-size: 86px; letter-spacing: -3px; }
+    .promo-preco .dec, .preco-grande .dec { font-size: 34px; font-style: italic; margin-top: 4px; display: flex; flex-direction: column; align-items: flex-start; }
+    .promo-preco em, .preco-grande em { font-size: 16px; margin-top: 6px; }
+    .promo-cta { display: block; width: 100%; margin-top: 18px; text-align: center; }
+    .promo-depois { margin-top: 10px; border: 0; background: none; color: #9a9a9a; font-size: 14px; text-decoration: underline; cursor: pointer; }
+    @media (max-width: 380px) { .promo-titulo { font-size: 44px; } .promo-faixa span { font-size: 32px; } .promo-preco .int { font-size: 72px; } }
+    @media (prefers-reduced-motion: reduce) { .promo-card, .promo-fundo { transition: none; } }
+
+    /* ---------- PLANOS ---------- */
+    .planos { padding: 5rem 0; background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(212,0,0,.18), transparent 70%), #070707; }
+    .plano-destaque { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; align-items: center; margin: 2.5rem auto 0; max-width: 900px;
+      padding: 28px; border: 3px solid #ffd400; border-radius: 24px; background: linear-gradient(135deg, #1c0000, #050505 60%); box-shadow: 0 0 40px rgba(212,0,0,.35); }
+    .plano-tag { display: inline-block; padding: 6px 12px; border-radius: 999px; background: #d40000; color: #fff; font-family: 'Montserrat', sans-serif;
+      font-weight: 900; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; }
+    .plano-destaque h3 { margin: 12px 0 8px; font-family: 'Montserrat', sans-serif; font-weight: 900; font-style: italic; text-transform: uppercase; font-size: 40px; color: #fff; line-height: 1; }
+    .plano-destaque h3 span { color: #ffd400; }
+    .plano-destaque p { margin: 0; color: #c9c9c9; font-size: 16px; line-height: 1.5; }
+    .plano-destaque-preco { text-align: center; }
+    .plano-destaque-preco small { display: block; color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 900; font-style: italic; text-transform: uppercase; font-size: 14px; margin-bottom: 4px; }
+    .plano-destaque-preco .btn { display: block; margin-top: 14px; width: 100%; text-align: center; }
+    .planos-sub { margin: 3.5rem 0 1.25rem; text-align: center; font-family: 'Montserrat', sans-serif; font-weight: 900; font-style: italic; text-transform: uppercase; font-size: 30px; color: #fff; }
+    .planos-sub span { color: #ffd400; }
+    .extras { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .extra { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 120px; padding: 16px 10px;
+      border: 2px solid #d4af37; border-radius: 16px; background: #0b0b0b; color: #ffd400; text-align: center; }
+    .extra span { color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: .5px; line-height: 1.25; }
+    .combos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .combo { display: grid; grid-template-columns: 150px 1fr; grid-template-rows: 1fr auto; border: 2px solid #d4af37; border-radius: 18px; overflow: hidden;
+      background: linear-gradient(90deg, #0a0a0a 0 150px, #8a0000 150px, #c40000); }
+    .combo-head { grid-row: 1 / 3; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; padding: 14px 10px; text-align: center; }
+    .combo-name { color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 900; font-style: italic; text-transform: uppercase; font-size: 15px; line-height: 1.05; }
+    .combo-name strong { display: block; font-size: 22px; }
+    .combo-price { padding: 6px 12px; border-radius: 10px; background: linear-gradient(180deg, #ff2a2a, #b30000); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 18px; white-space: nowrap; }
+    .combo-itens { list-style: none; margin: 0; padding: 14px 14px 6px 16px; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+    .combo-itens li { position: relative; padding-left: 16px; color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 13px; text-transform: uppercase; }
+    .combo-itens li::before { content: ''; position: absolute; left: 0; top: .45em; width: 8px; height: 8px; border-radius: 50%; background: #ffd400; }
+    .combo-btn { margin: 4px 14px 12px 16px; justify-self: start; color: #ffd400; font-weight: 800; font-size: 13px; text-decoration: none; border-bottom: 1px solid rgba(255,212,0,.5); }
+    .combo-btn:hover { color: #fff; border-color: #fff; }
+
+    /* ---------- PRODUTOS ---------- */
+    .produtos { padding: 5rem 0; background: #050505; }
+    .produtos-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 2.5rem; }
+    .produto { display: flex; flex-direction: column; border: 1px solid #262626; border-radius: 18px; overflow: hidden; background: #0e0e0e; transition: transform .2s ease, border-color .2s ease; }
+    .produto:hover { transform: translateY(-4px); border-color: #d40000; }
+    .produto-img { position: relative; padding-top: 133%; overflow: hidden; }
+    .produto-img img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; object-fit: cover; }
+    .produto-info { display: flex; flex-direction: column; gap: 6px; flex: 1; padding: 14px 16px 16px; }
+    .produto-info h3 { margin: 0; color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 16px; text-transform: uppercase; }
+    .produto-info p { margin: 0; color: #a8a8a8; font-size: 13px; line-height: 1.45; flex: 1; }
+    .produto-btn { margin-top: 8px; color: #ffd400; font-weight: 800; font-size: 13px; text-decoration: none; }
+    .produto-btn:hover { color: #fff; }
+
+    @media (max-width: 900px) {
+      .plano-destaque { grid-template-columns: 1fr; text-align: center; padding: 22px 18px; }
+      .combos { grid-template-columns: 1fr; }
+      .produtos-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .extras { grid-template-columns: repeat(2, 1fr); }
+      .extra { min-height: 104px; }
+      .combo { grid-template-columns: 118px 1fr; background: linear-gradient(90deg, #0a0a0a 0 118px, #8a0000 118px, #c40000); }
+      .combo-name strong { font-size: 19px; }
+      .combo-price { font-size: 15px; padding: 5px 8px; }
+      .combo-itens li { font-size: 12px; }
+      .produtos-grid { gap: 10px; }
+      .produto-info { padding: 10px 12px 12px; }
+      .produto-info h3 { font-size: 13px; }
+      .produto-info p { font-size: 12px; }
+      .plano-destaque h3 { font-size: 32px; }
+    }
     .site-cta { text-align: center; }
     /* frase do novo layout na foto da recepção (sempre visível) */
     .layout-2027 { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 3;
@@ -112,6 +208,7 @@
           <a href="#time">Time</a>
           <a href="#barbers">Barbeiros</a>
           <a href="#clients">Cortes</a>
+          <a href="#planos">Planos</a>
           <a href="#location">Localização</a>
           <a href="#agendar" class="btn btn-gold btn-sm">AGENDAR</a>
         </nav>
@@ -326,6 +423,167 @@
       </div>
     </section>
 
+    <!-- PLANOS -->
+    <section id="planos" class="planos">
+      <div class="container">
+        <div class="section-label reveal">PLANOS E COMBOS</div>
+        <h2 class="section-title text-center reveal">Escolha o seu <span class="text-red">plano</span></h2>
+
+        <div class="plano-destaque reveal">
+          <div class="plano-destaque-txt">
+            <span class="plano-tag">Assinatura mensal</span>
+            <h3>Corte <span>ilimitado</span></h3>
+            <p>Corta quantas vezes quiser no mês, sem pagar a cada visita. Cabelo sempre na régua.</p>
+          </div>
+          <div class="plano-destaque-preco">
+            <small>a partir de</small>
+            <div class="preco-grande"><span class="rs">R$</span><span class="int">89</span><span class="dec">,99<em>/mês</em></span></div>
+            <a class="btn btn-gold" href="https://wa.me/5511955506042?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20assinar%20o%20Corte%20Ilimitado." target="_blank" rel="noopener">Quero assinar →</a>
+          </div>
+        </div>
+
+        <h3 class="planos-sub reveal">Serviços <span>extras</span></h3>
+        <ul class="extras reveal">
+            <li class="extra"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14c4-5 12-6 18-2"/><path d="M5 12.5c3-2.5 9-3 13-.5"/></svg><span>Sobrancelha</span></li>
+            <li class="extra"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3c0 5-3 8-3 11a3 3 0 0 0 3 3h1"/><path d="M14 17h4a2 2 0 0 0 2-2v-1h-6v1a2 2 0 0 0 0 2z"/><path d="m17 14 3-6"/></svg><span>Depilação de nariz com cera</span></li>
+            <li class="extra"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9a5 5 0 0 1 10 0c0 3-3 4-3 7a3 3 0 0 1-6 0"/><path d="M10 9a2 2 0 0 1 4 0"/><path d="m18 14 3-6"/></svg><span>Depilação de orelha com cera</span></li>
+            <li class="extra"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9"/><path d="M12 9c0-3 2-5 5-6"/><path d="M5 21h14"/><path d="m18 9 1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></svg><span>Selagem</span></li>
+            <li class="extra"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15h14l4-3-4-3H3z"/><path d="M8 6c0-1 1-1 1-2M12 6c0-1 1-1 1-2"/><path d="M3 18h12"/></svg><span>Progressiva</span></li>
+            <li class="extra"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s5 6 5 10a5 5 0 0 1-10 0c0-4 5-10 5-10z"/><path d="M4 20c2 1 14 1 16 0"/></svg><span>Hidratação</span></li>
+            <li class="extra"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c0-6 3-10 8-10s7 4 7 9"/><path d="M5 15c2-3 5-4 8-4s5 1 7 3"/><path d="m4 5 1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></svg><span>Platinado</span></li>
+            <li class="extra"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8c5-4 11 2 16-2"/><path d="M4 13c5-4 11 2 16-2"/><path d="M4 18c5-4 11 2 16-2"/></svg><span>Luzes</span></li>
+            <li class="extra"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="12" width="16" height="7" rx="1"/><path d="M4 15h16"/><path d="m12 3 1 2.5 2.5 1-2.5 1L12 10l-1-2.5L8.5 6.5l2.5-1z"/></svg><span>Limpeza de pele</span></li>
+        </ul>
+
+        <h3 class="planos-sub reveal">Combos <span>Street</span></h3>
+        <ul class="combos reveal">
+            <li class="combo">
+              <div class="combo-head">
+                <span class="combo-name">Combo<strong>Street 1</strong></span>
+                <span class="combo-price">R$ 80,00</span>
+              </div>
+              <ul class="combo-itens"><li>Corte</li><li>Pigmentação</li><li>Sobrancelha</li></ul>
+              <a class="combo-btn" href="https://wa.me/5511955506042?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20o%20Combo%20Street%201." target="_blank" rel="noopener">Quero esse combo</a>
+            </li>
+            <li class="combo">
+              <div class="combo-head">
+                <span class="combo-name">Combo<strong>Street 2</strong></span>
+                <span class="combo-price">R$ 130,00</span>
+              </div>
+              <ul class="combo-itens"><li>Corte</li><li>Hidratação</li><li>Limpeza de pele</li><li>Sobrancelha</li></ul>
+              <a class="combo-btn" href="https://wa.me/5511955506042?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20o%20Combo%20Street%202." target="_blank" rel="noopener">Quero esse combo</a>
+            </li>
+            <li class="combo">
+              <div class="combo-head">
+                <span class="combo-name">Combo<strong>Street 3</strong></span>
+                <span class="combo-price">R$ 140,00</span>
+              </div>
+              <ul class="combo-itens"><li>Corte</li><li>Penteado</li><li>Sobrancelha</li><li>Selagem</li></ul>
+              <a class="combo-btn" href="https://wa.me/5511955506042?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20o%20Combo%20Street%203." target="_blank" rel="noopener">Quero esse combo</a>
+            </li>
+            <li class="combo">
+              <div class="combo-head">
+                <span class="combo-name">Combo<strong>Street 4</strong></span>
+                <span class="combo-price">R$ 99,99</span>
+              </div>
+              <ul class="combo-itens"><li>Corte</li><li>Depilação nasal</li><li>Sobrancelha</li><li>Hidratação</li></ul>
+              <a class="combo-btn" href="https://wa.me/5511955506042?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20o%20Combo%20Street%204." target="_blank" rel="noopener">Quero esse combo</a>
+            </li>
+            <li class="combo">
+              <div class="combo-head">
+                <span class="combo-name">Combo<strong>Street 5</strong></span>
+                <span class="combo-price">R$ 160,00</span>
+              </div>
+              <ul class="combo-itens"><li>Corte &amp; barba</li><li>Sobrancelha</li><li>Limpeza de pele</li><li>Depilação nasal</li></ul>
+              <a class="combo-btn" href="https://wa.me/5511955506042?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20o%20Combo%20Street%205." target="_blank" rel="noopener">Quero esse combo</a>
+            </li>
+            <li class="combo">
+              <div class="combo-head">
+                <span class="combo-name">Combo<strong>Street 6</strong></span>
+                <span class="combo-price">R$ 135,00</span>
+              </div>
+              <ul class="combo-itens"><li>Barba</li><li>Limpeza de pele</li><li>Depilação nasal</li><li>Sobrancelha</li></ul>
+              <a class="combo-btn" href="https://wa.me/5511955506042?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20o%20Combo%20Street%206." target="_blank" rel="noopener">Quero esse combo</a>
+            </li>
+            <li class="combo">
+              <div class="combo-head">
+                <span class="combo-name">Combo<strong>Street 7</strong></span>
+                <span class="combo-price">R$ 140,00</span>
+              </div>
+              <ul class="combo-itens"><li>Corte</li><li>Selagem</li><li>Sobrancelha</li><li>Depilação nasal</li></ul>
+              <a class="combo-btn" href="https://wa.me/5511955506042?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20o%20Combo%20Street%207." target="_blank" rel="noopener">Quero esse combo</a>
+            </li>
+            <li class="combo">
+              <div class="combo-head">
+                <span class="combo-name">Combo<strong>Street 8</strong></span>
+                <span class="combo-price">R$ 230,00</span>
+              </div>
+              <ul class="combo-itens"><li>Corte &amp; barba</li><li>Selagem</li><li>Limpeza de pele</li><li>Depilação nasal</li><li>Sobrancelha</li></ul>
+              <a class="combo-btn" href="https://wa.me/5511955506042?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20o%20Combo%20Street%208." target="_blank" rel="noopener">Quero esse combo</a>
+            </li>
+            <li class="combo">
+              <div class="combo-head">
+                <span class="combo-name">Combo<strong>Street 9</strong></span>
+                <span class="combo-price">R$ 199,99</span>
+              </div>
+              <ul class="combo-itens"><li>Corte</li><li>Alisamento &amp; hidratação</li><li>Limpeza de pele</li><li>Depilação nasal</li><li>Sobrancelha</li></ul>
+              <a class="combo-btn" href="https://wa.me/5511955506042?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20o%20Combo%20Street%209." target="_blank" rel="noopener">Quero esse combo</a>
+            </li>
+            <li class="combo">
+              <div class="combo-head">
+                <span class="combo-name">Combo<strong>Street 10</strong></span>
+                <span class="combo-price">R$ 115,00</span>
+              </div>
+              <ul class="combo-itens"><li>Corte</li><li>Alisamento</li><li>Sobrancelha</li><li>Depilação nasal</li></ul>
+              <a class="combo-btn" href="https://wa.me/5511955506042?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20o%20Combo%20Street%2010." target="_blank" rel="noopener">Quero esse combo</a>
+            </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PRODUTOS -->
+    <section id="produtos" class="produtos">
+      <div class="container">
+        <div class="section-label reveal">LEVA PRA CASA</div>
+        <h2 class="section-title text-center reveal">Nossos <span class="text-red">produtos</span></h2>
+        <p class="section-subtitle text-center reveal">A linha que a gente usa na cadeira, pra manter o resultado em casa.</p>
+        <div class="produtos-grid reveal">
+          <article class="produto">
+            <div class="produto-img"><img src="../produtos/leave-in-power-action.jpg" width="800" height="1067" alt="Leave-in Power Action - STB Street Barbershop" loading="lazy"></div>
+            <div class="produto-info">
+              <h3>Leave-in Power Action</h3>
+              <p>Hidrata por mais tempo, protege do calor e controla o frizz e o volume.</p>
+              <a class="produto-btn" href="https://wa.me/5511955506042?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20saber%20do%20Leave-in%20Power%20Action." target="_blank" rel="noopener">Quero esse →</a>
+            </div>
+          </article>
+          <article class="produto">
+            <div class="produto-img"><img src="../produtos/body-splash-fresh-vice.jpg" width="800" height="1067" alt="Body Splash Fresh Vice - STB Street Barbershop" loading="lazy"></div>
+            <div class="produto-info">
+              <h3>Body Splash Fresh Vice</h3>
+              <p>Perfume marcante e duradouro, com frescor prolongado para pele, cabelo e barba.</p>
+              <a class="produto-btn" href="https://wa.me/5511955506042?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20saber%20do%20Body%20Splash%20Fresh%20Vice." target="_blank" rel="noopener">Quero esse →</a>
+            </div>
+          </article>
+          <article class="produto">
+            <div class="produto-img"><img src="../produtos/kit-barba.jpg" width="800" height="1067" alt="Kit Barba - STB Street Barbershop" loading="lazy"></div>
+            <div class="produto-info">
+              <h3>Kit Barba</h3>
+              <p>Óleo para barba Prime 30 ml + Balm Tradicional 100 ml.</p>
+              <a class="produto-btn" href="https://wa.me/5511955506042?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20saber%20do%20Kit%20Barba." target="_blank" rel="noopener">Quero esse →</a>
+            </div>
+          </article>
+          <article class="produto">
+            <div class="produto-img"><img src="../produtos/kit-cuidado-completo.jpg" width="800" height="1067" alt="Kit Cuidado Completo - STB Street Barbershop" loading="lazy"></div>
+            <div class="produto-info">
+              <h3>Kit Cuidado Completo</h3>
+              <p>Shampoo 3 em 1 Softfix 250 ml + Loção pós-barba Authentic 150 ml.</p>
+              <a class="produto-btn" href="https://wa.me/5511955506042?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20saber%20do%20Kit%20Cuidado%20Completo." target="_blank" rel="noopener">Quero esse →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="location" class="location">
       <div class="container">
         <div class="section-label reveal">VENHA CONHECER</div>
@@ -500,6 +758,53 @@
       </div>
     </footer>
   </div>
+  <!-- MODAL: CORTE ILIMITADO (abre ao entrar no site) -->
+  <div class="promo" id="promoModal" role="dialog" aria-modal="true" aria-labelledby="promoTitulo" hidden>
+    <div class="promo-fundo" data-fechar></div>
+    <div class="promo-card">
+      <button class="promo-x" type="button" aria-label="Fechar" data-fechar>&times;</button>
+      <img class="promo-logo" src="../stb-logo.webp" width="400" height="400" alt="STB">
+      <h2 class="promo-titulo" id="promoTitulo">Corte
+        <span class="promo-faixa">
+          <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.1 15.9 20 4M15.9 15.9 4 4"/></svg>
+          <span>Ilimitado</span>
+        </span>
+      </h2>
+      <p class="promo-apartir"><span>a partir de</span></p>
+      <div class="promo-preco"><span class="rs">R$</span><span class="int">89</span><span class="dec">,99<em>/mês</em></span></div>
+      <a class="btn btn-gold promo-cta" href="#planos" data-fechar>Quero assinar</a>
+      <button class="promo-depois" type="button" data-fechar>Agora não</button>
+    </div>
+  </div>
+  <script>
+    // Modal do Corte Ilimitado: aparece ao abrir o site (uma vez por visita)
+    (function () {
+      var m = document.getElementById('promoModal');
+      if (!m) return;
+      var visto = false;
+      try { visto = sessionStorage.getItem('stbPromo') === '1'; } catch (e) {}
+      if (visto) return;
+      var antes = null;
+      function esc(e) { if (e.key === 'Escape') fechar(); }
+      function fechar() {
+        m.classList.remove('aberto');
+        document.body.style.overflow = '';
+        setTimeout(function () { m.hidden = true; }, 250);
+        try { sessionStorage.setItem('stbPromo', '1'); } catch (e) {}
+        document.removeEventListener('keydown', esc);
+        if (antes && antes.focus) antes.focus();
+      }
+      m.querySelectorAll('[data-fechar]').forEach(function (el) { el.addEventListener('click', fechar); });
+      setTimeout(function () {
+        antes = document.activeElement;
+        m.hidden = false;
+        document.body.style.overflow = 'hidden';
+        requestAnimationFrame(function () { m.classList.add('aberto'); });
+        document.addEventListener('keydown', esc);
+        m.querySelector('.promo-cta').focus({ preventScroll: true });
+      }, 700);
+    })();
+  </script>
   <script type="module" src="../main.js?v=7"></script>
 </body>
 
