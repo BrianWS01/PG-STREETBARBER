@@ -13,7 +13,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Montserrat:wght@400;700;900&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=8" />
+  <link rel="stylesheet" href="../style.css?v=9" />
   <style>
     /* página da barbearia: hero de uma coluna */
     .site-hero .hero-wrapper { grid-template-columns: 1fr; text-align: center; }
@@ -23,6 +23,14 @@
     .site-logo { width: 120px; height: 120px; margin: 0 auto 1.5rem; display: block; border-radius: 50%;
       box-shadow: 0 0 0 3px rgba(0,0,0,.6), 0 10px 40px rgba(212,0,0,.45); }
     .site-cta { text-align: center; }
+    /* frase do novo layout na foto da recepção (sempre visível) */
+    .layout-2027 { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 3;
+      white-space: nowrap; padding: 10px 18px; border-radius: 999px; background: #d40000; color: #fff;
+      font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 13px; letter-spacing: 1.5px;
+      text-transform: uppercase; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55); pointer-events: none; }
+    .atmos-main:hover .layout-2027 { opacity: 0; transition: opacity .3s; }
+    /* 10 cortes: 2 linhas de 5 no computador */
+    @media (min-width: 1025px) { .client-gallery { grid-template-columns: repeat(5, 1fr); } }
     /* bloco de agendamento pelo app */
     .app-box { max-width: 560px; margin: 0 auto; padding: 22px 16px; border-radius: 18px;
       background: #0d0d0d; border: 1px solid #222; }
@@ -72,8 +80,8 @@
           <h1 class="headline hero-headline-anim">Street <span class="text-red">Barbershop</span></h1>
           <p class="subheadline hero-sub-anim">Corte, barba e química feitos por quem leva o ofício a sério. Em Jardim América, Campo Limpo Paulista.</p>
           <ul class="hero-facts hero-sub-anim">
-            <li><strong>6</strong> barbeiros</li>
-            <li>Seg a Sáb</li>
+            <li><strong>7</strong> barbeiros</li>
+            <li>Seg a Dom</li>
             <li>Rua Nicaragua, 258</li>
           </ul>
           <div class="hero-ctas hero-ctas-anim">
@@ -150,6 +158,18 @@
               <span class="client-tag">CURLY FADE</span>
             </div>
           </div>
+          <div class="client-item">
+            <img src="../cortes/Corte 1  (9).jpg" alt="Nevou platinado - Street Barbershop" style="object-position: center 40%;">
+            <div class="client-overlay">
+              <span class="client-tag">NEVOU</span>
+            </div>
+          </div>
+          <div class="client-item">
+            <img src="../cortes/Corte 1  (10).jpg" alt="Luzes - Street Barbershop" style="object-position: center 60%;">
+            <div class="client-overlay">
+              <span class="client-tag">LUZES</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -195,7 +215,7 @@
                   <polyline points="12 6 12 12 16 14" />
                 </svg></span>
               <h3>Horários</h3>
-              <p>Seg a Sex: 9h às 19h<br>Sáb: 9h às 17h</p>
+              <p>Seg a Sex: 9h às 19h<br>Sáb: 8h às 18h<br>Dom: 8h30 às 13h</p>
             </div>
             <div class="info-card glass-card">
               <span class="info-card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
@@ -234,6 +254,7 @@
             <!-- RECEPTION & LOUNGE (BIG HERO CARD) -->
             <div class="atmosphere-item atmos-main">
               <img src="../Recpção de frente.jpg" alt="Recepção e Lounge Street Barbershop" style="object-position: center center;">
+              <span class="layout-2027">Nosso novo layout para 2027</span>
               <div class="atmos-overlay">
                 <div class="atmos-content">
                   <span class="atmos-tag">PROJETO EXCLUSIVO</span>

@@ -1,5 +1,5 @@
 /* =============================================
-   BARBERS DATA — 6 barbeiros da Street Barbershop
+   BARBERS DATA — 7 barbeiros da Street Barbershop
    ============================================= */
 const barbers = [
   {
@@ -55,6 +55,15 @@ const barbers = [
     img: new URL("./BARBEIRO CARLÃO.jpg", import.meta.url).href,
     pos: "center 38%",
     pip: "♦"
+  },
+  {
+    name: "Yago",
+    role: "Cortes Modernos & Luzes",
+    exp: "Especialista STB",
+    desc: "Cortes modernos, luzes e platinado com acabamento no padrão Street Barbershop.",
+    img: new URL("./BARBEIRO YAGO.jpg", import.meta.url).href,
+    pos: "center 30%",
+    pip: "♣"
   }
 ];
 
@@ -343,7 +352,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }, 100);
 
-  console.log('🔥 Street Barbershop — 6 cartas carregadas');
+  console.log('🔥 Street Barbershop — 7 cartas carregadas');
 });
 
 /* =========================================
