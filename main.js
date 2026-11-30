@@ -3,64 +3,71 @@
    ============================================= */
 const barbers = [
   {
-    name: "Solano",
-    role: "Fade & Navalhado",
+    name: "Gabriel Solano",
+    age: 17,
+    role: "cortes rápidos, degradê, freestyle, corte social, química em geral e barba.",
     exp: "Especialista STB",
-    desc: "Técnica de alta precisão em degradê militar, fade navalhado limpo e acabamento milimétrico com padrão STB Street Barbershop.",
+    desc: "Atencioso e detalhista, gosta de entender o estilo de cada cliente antes de começar. Com as crianças é paciente e cuidadoso, para que o corte seja uma experiência tranquila.",
     img: new URL("./BARBEIRO SOLANO.jpg", import.meta.url).href,
     pos: "center 32%",
     pip: "♠"
   },
   {
-    name: "Ryan",
-    role: "Cortes Urbanos & Visagismo",
+    name: "Rian",
+    age: 16,
+    role: "cortes rápidos, degradê, freestyle, corte social, química em geral, barba e cortes afro.",
     exp: "Especialista STB",
-    desc: "Especialista em visagismo moderno, freestyle, texturização e as principais tendências de cortes urbanos da cena.",
+    desc: "Jovem, dedicado e sempre buscando evoluir. Conversa fácil, inclusive com os pequenos, e garante um atendimento descontraído com resultado de qualidade.",
     img: new URL("./BARBEIRO RYAN.jpg", import.meta.url).href,
     pos: "center 32%",
     pip: "♥"
   },
   {
-    name: "Mirtão",
-    role: "Barboterapia & Fade Clássico",
+    name: "Jonatas",
+    age: 40,
+    role: "cortes rápidos, degradê, freestyle, corte social, cortes afro e barba.",
     exp: "Master Barber STB",
-    desc: "Referência em barboterapia completa, alinhamento de barba com toalha quente e cortes clássicos e modernos de alto padrão.",
+    desc: "Atende com calma e sem pressa, sempre atento ao que o cliente quer. É ótimo com crianças: deixa os pequenos à vontade na cadeira e entrega um corte bem feito do começo ao fim.",
     img: new URL("./BARBEIRO MIRTAO.jpg", import.meta.url).href,
     pos: "center 48%",
     pip: "♦"
   },
   {
     name: "Matheus",
-    role: "Visagismo & Pigmentação",
+    age: 20,
+    role: "cortes rápidos, degradê, freestyle, corte social, química em geral e penteados.",
     exp: "Especialista STB",
-    desc: "Domínio em pigmentação capilar, harmonização de barba e técnicas sob medida para valorizar o perfil de cada cliente.",
+    desc: "Criativo nos penteados e preciso no degradê. Tem facilidade com o público infantil e cria um ambiente leve para a criança relaxar enquanto ele trabalha.",
     img: new URL("./BARBEIRO MATHEUS.jpg", import.meta.url).href,
     pos: "center 32%",
     pip: "♣"
   },
   {
-    name: "Fossa",
-    role: "Texturização & Freestyle",
+    name: "Guilherme Fossa",
+    age: 24,
+    role: "cortes rápidos, degradê, freestyle, corte social, química em geral, penteados e barba.",
     exp: "Especialista STB",
-    desc: "Cortes de impacto com linhas geométricas afiadas, freestyle autoral e domínio refinado em tesoura e navalha.",
+    desc: "Faz de tudo, do corte clássico à química, sempre com acabamento caprichado. Com criança tem paciência de sobra, o que deixa pais e filhos seguros durante o atendimento.",
     img: new URL("./BARBEIRO FOSSA.jpg", import.meta.url).href,
     pos: "center 34%",
     pip: "♠"
   },
   {
     name: "Carlão",
-    role: "Design de Barba & Cortes Clássicos",
+    age: 25,
+    role: "cortes rápidos, degradê, freestyle, corte social, química em geral, barba e cortes afro.",
     exp: "Master Barber STB",
-    desc: "Especialista em barbas esculpidas, navalha tradicional e atendimento de excelência com padrão executivo.",
+    desc: "Mão firme e olhar cuidadoso para cada tipo de cabelo, inclusive o afro. No atendimento infantil, sabe conduzir com leveza para a criança sair feliz com o resultado.",
     img: new URL("./BARBEIRO CARLÃO.jpg", import.meta.url).href,
     pos: "center 38%",
     pip: "♦"
   },
   {
-    name: "Yago",
-    role: "Cortes Modernos & Luzes",
+    name: "Iago",
+    age: 18,
+    role: "cortes rápidos, degradê, freestyle, corte social, química em geral, penteados e barba.",
     exp: "Especialista STB",
-    desc: "Cortes modernos, luzes e platinado com acabamento no padrão STB Street Barbershop.",
+    desc: "Antenado nas tendências e caprichoso nos detalhes. Tem jeito com criança e transforma o corte em um momento tranquilo para toda a família.",
     img: new URL("./BARBEIRO YAGO.jpg", import.meta.url).href,
     pos: "center 30%",
     pip: "♣"
@@ -84,8 +91,8 @@ function renderBarbers() {
         <div class="card-front">
           <img class="card-front-img" src="${b.img}" alt="${b.name}" style="object-position: ${b.pos};" loading="lazy">
           <div class="card-front-info">
-            <h3>${b.name}</h3>
-            <span class="card-role">${b.role} · ${b.exp}</span>
+            <h3>${b.name} <span class="card-age">| ${b.age} anos</span></h3>
+            <span class="card-role"><strong>Especialidades:</strong> ${b.role}</span>
             <p class="card-desc">${b.desc}</p>
           </div>
           <p class="card-close-hint">Clique para focar</p>

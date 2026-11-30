@@ -13,7 +13,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Montserrat:wght@400;700;900&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=9" />
+  <link rel="stylesheet" href="../style.css?v=10" />
   <style>
     /* página da barbearia: hero de uma coluna */
     .site-hero .hero-wrapper { grid-template-columns: 1fr; text-align: center; }
@@ -53,6 +53,15 @@
     .time-stats li + li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #d40000; margin-right: 12px; }
     .time-stats strong { color: #d4af37; font-size: 16px; }
     .time-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+    /* ---------- seção RECEPÇÃO (espelho da seção Time) ---------- */
+    .recepcao { background: radial-gradient(ellipse 60% 70% at 85% 50%, rgba(212, 0, 0, 0.22), transparent 70%), #070707; }
+    .recepcao-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); }
+    .recepcao-frame { padding-top: 116.8%; }
+    .recepcao-frame img { object-position: center; }
+    @media (max-width: 900px) {
+      .recepcao-grid { grid-template-columns: 1fr; }
+      .recepcao-grid .time-photo { order: -1; }
+    }
     @media (max-width: 900px) {
       .time-stb { padding: 3.5rem 0; }
       .time-grid { grid-template-columns: 1fr; gap: 2.25rem; }
@@ -280,6 +289,28 @@
         <div class="barbers-deck reveal" id="barbersDeck">
           <!-- Cards injected by main.js -->
         </div>
+      </div>
+    </section>
+
+    <!-- RECEPÇÃO -->
+    <section id="recepcao" class="time-stb recepcao">
+      <div class="container time-grid recepcao-grid">
+        <div class="time-text reveal-left">
+          <span class="time-label">Nossa recepção</span>
+          <h2 class="time-title">Kauane <span class="text-red">e Irys</span></h2>
+          <p class="time-lead">Responsáveis por receber nossos clientes com atenção, simpatia e cuidado, proporcionando um atendimento acolhedor e uma experiência agradável desde a chegada até a saída da barbearia.</p>
+          <p class="time-lead">Sempre prontas para ajudar você a encontrar o melhor horário e profissional para seu atendimento.</p>
+          <div class="time-ctas">
+            <a href="https://wa.me/5511955506042?text=Oi!%20Vim%20pelo%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio." class="btn btn-gold" target="_blank" rel="noopener">Falar com a recepção →</a>
+          </div>
+        </div>
+
+        <figure class="time-photo reveal-right">
+          <div class="time-photo-frame recepcao-frame">
+            <img src="../recepcao-stb.jpg" width="900" height="1051" alt="Kauane e Irys na recepção da STB Street Barbershop" loading="lazy">
+          </div>
+          <span class="time-chip time-chip--bottom">Recepção STB</span>
+        </figure>
       </div>
     </section>
 
@@ -805,7 +836,7 @@
       }, 700);
     })();
   </script>
-  <script type="module" src="../main.js?v=7"></script>
+  <script type="module" src="../main.js?v=8"></script>
 </body>
 
 </html>
