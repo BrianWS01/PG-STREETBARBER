@@ -251,6 +251,10 @@
       place-items: center;
       background: radial-gradient(circle at 50% 50%, #2a0000, #0a0a0a 70%);
     }
+    .card-img--app { background: radial-gradient(circle at 50% 45%, #5a0000, #0a0a0a 72%); }
+    .card-img--app img { width: 82%; max-width: 220px; filter: drop-shadow(0 4px 12px rgba(0,0,0,.6)); }
+    .card-coupon { display: inline-block; align-self: center; margin: 2px 0 6px; padding: 4px 10px; border: 1px dashed #d4af37; border-radius: 8px;
+      color: #f1d36e; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 10px; letter-spacing: .5px; white-space: nowrap; }
     .card-img--logo img {
       position: static;
       width: 74%;
@@ -547,7 +551,7 @@
       <!-- 5. PRODUTOS QUE EU USO (vitrine) -->
       <a class="card" target="_blank" rel="noopener" href="https://collshp.com/street202581?view=storefront">
         <div class="card-img">
-          <img src="./produtos/vitrine-produtos.jpg" width="840" height="600" alt="" style="object-position: center 70%;">
+          <img src="./produtos/carrinho-stb.jpg" width="900" height="900" alt="" style="object-position: center 38%;">
         </div>
         <div class="card-body">
           <h2 class="card-title">Produtos que eu uso</h2>
@@ -556,7 +560,20 @@
         </div>
       </a>
 
-      <!-- 6. SUPORTE WHATSAPP -->
+      <!-- 6. BEST BARBERS (sistema da barbearia, com cupom) -->
+      <a class="card" target="_blank" rel="noopener" href="https://bestbarbers.app/cupom/henriquestb200">
+        <div class="card-img card-img--logo card-img--app">
+          <img src="./bestbarbers-logo.webp" width="706" height="142" alt="Best Barbers">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Best Barbers</h2>
+          <p class="card-desc">O sistema que uso na STB pra agenda, clientes e assinaturas. Entre pelo meu cupom.</p>
+          <span class="card-coupon">Cupom HENRIQUESTB200</span>
+          <span class="card-cta">Quero usar →</span>
+        </div>
+      </a>
+
+      <!-- 7. SUPORTE WHATSAPP -->
       <a class="pill" target="_blank" rel="noopener"
         href="https://wa.me/5511955506042?text=Oi!%20Vim%20pelo%20link%20da%20bio%20e%20preciso%20de%20ajuda.">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
