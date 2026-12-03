@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/PG-STREETBARBER/assets/favicon-D0SFpKUE.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STB Street Barbershop | Barbearia em Jardim América</title>
+  <meta name="description"
+    content="STB Street Barbershop: barbeiros, cortes, ambiente e localização. Rua Nicaragua, 258, Jardim América, Campo Limpo Paulista. Agende pelo WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Montserrat:wght@400;700;900&display=swap"
+    rel="stylesheet">
+  <style>
+    /* página da barbearia: hero de uma coluna */
+    .site-hero .hero-wrapper { grid-template-columns: 1fr; text-align: center; }
+    .site-hero .hero-content { max-width: 680px; margin: 0 auto; }
+    .site-hero .hero-ctas { justify-content: center; }
+    .site-hero .hero-facts { justify-content: center; }
+    .site-logo { width: 120px; height: 120px; margin: 0 auto 1.5rem; display: block; border-radius: 50%;
+      box-shadow: 0 0 0 3px rgba(0,0,0,.6), 0 10px 40px rgba(212,0,0,.45); }
+    /* ---------- seção TIME STB ---------- */
+    .time-stb { position: relative; padding: 5rem 0; overflow: hidden;
+      background: radial-gradient(ellipse 60% 70% at 15% 50%, rgba(212, 0, 0, 0.22), transparent 70%), #070707; }
+    .time-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 3.5rem; align-items: center; }
+    .time-photo { position: relative; margin: 0; border-radius: 22px; padding: 6px;
+      background: linear-gradient(160deg, #ff2a2a, #6a0000 55%, #d4af37); box-shadow: 0 25px 70px rgba(212, 0, 0, 0.35); }
+    .time-photo-frame { position: relative; width: 100%; padding-top: 112%; border-radius: 17px; overflow: hidden; }
+    .time-photo-frame img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none;
+      object-fit: cover; object-position: center 72%; }
+    .time-chip { position: absolute; padding: 9px 14px; border-radius: 999px; background: rgba(8, 8, 8, 0.88);
+      border: 1px solid rgba(212, 175, 55, 0.6); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 800;
+      font-size: 12px; letter-spacing: .5px; white-space: nowrap; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5); }
+    .time-chip--top { top: 18px; left: -14px; transform: rotate(-4deg); }
+    .time-chip--bottom { bottom: 22px; right: -12px; transform: rotate(3deg); background: #d40000; border-color: #ff5a5a; }
+    .time-label { display: inline-block; margin-bottom: 1rem; color: #d4af37; font-family: 'Montserrat', sans-serif;
+      font-weight: 900; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; }
+    .time-title { margin: 0 0 1rem; font-family: 'Montserrat', sans-serif; font-weight: 900; text-transform: uppercase;
+      font-size: clamp(28px, 4vw, 44px); line-height: 1.05; color: #fff; }
+    .time-lead { margin: 0 0 1.75rem; color: #c9c9c9; font-size: 16px; line-height: 1.6; max-width: 34rem; }
+    .time-metas { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 30rem; }
+    .time-metas li { position: relative; padding: 14px 8px 12px; text-align: center; border-radius: 14px;
+      background: linear-gradient(180deg, #1a0606, #0d0d0d); border: 1px solid #3a0d0d; }
+    .time-metas li:last-child { border-color: #d4af37; box-shadow: 0 0 22px rgba(212, 175, 55, 0.25); }
+    .time-metas strong { display: block; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 30px; line-height: 1; color: #fff; }
+    .time-metas li:last-child strong { color: #f1d36e; }
+    .time-metas span { display: block; margin-top: 6px; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: #9a9a9a; }
+    .time-stats { list-style: none; margin: 0 0 2rem; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; color: #bdbdbd; font-size: 14px; }
+    .time-stats li { display: flex; align-items: center; gap: 6px; }
+    .time-stats li + li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #d40000; margin-right: 12px; }
+    .time-stats strong { color: #d4af37; font-size: 16px; }
+    .time-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+    /* ---------- seção RECEPÇÃO (espelho da seção Time) ---------- */
+    .recepcao { background: radial-gradient(ellipse 60% 70% at 85% 50%, rgba(212, 0, 0, 0.22), transparent 70%), #070707; }
+    .recepcao-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); }
+    .recepcao-frame { padding-top: 116.8%; }
+    .recepcao-frame img { object-position: center; }
+    @media (max-width: 900px) {
+      .recepcao-grid { grid-template-columns: 1fr; }
+      .recepcao-grid .time-photo { order: -1; }
+    }
+    @media (max-width: 900px) {
+      .time-stb { padding: 3.5rem 0; }
+      .time-grid { grid-template-columns: 1fr; gap: 2.25rem; }
+      .time-photo { max-width: 26rem; margin: 0 auto; width: calc(100% - 20px); }
+      .time-text { text-align: center; }
+      .time-lead, .time-metas { margin-left: auto; margin-right: auto; }
+      .time-stats, .time-ctas { justify-content: center; }
+      .time-stats li + li::before { display: none; }
+      .time-ctas .btn { flex: 1 1 100%; }
+      .time-chip--top { left: -8px; }
+      .time-chip--bottom { right: -8px; }
+    }
+    .kids-head { margin-top: 4.5rem; text-align: center; }
+    .kids-badge { display: inline-block; margin-bottom: .75rem; padding: 7px 16px; border-radius: 999px;
+      background: #d40000; color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 12px;
+      letter-spacing: 2px; text-transform: uppercase; box-shadow: 0 0 24px rgba(212, 0, 0, .45); }
+    .kids-gallery { margin-top: 2rem; }
+    /* ---------- MODAL Corte Ilimitado ---------- */
+    .promo { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 20px; overflow-y: auto; }
+    .promo[hidden] { display: none !important; }
+    .promo-fundo { position: fixed; inset: 0; background: rgba(0, 0, 0, .8); backdrop-filter: blur(4px); opacity: 0; transition: opacity .25s; }
+    .promo-card { position: relative; width: 100%; max-width: 380px; margin-top: 48px; padding: 60px 22px 20px; border: 3px solid #ffd400; border-radius: 26px; text-align: center;
+      background: radial-gradient(ellipse 120% 70% at 50% 0%, #2a0000 0%, #050505 60%); box-shadow: 0 0 0 6px rgba(212,0,0,.25), 0 0 60px rgba(212,0,0,.55);
+      transform: translateY(20px) scale(.96); opacity: 0; transition: transform .3s cubic-bezier(.2,1.2,.4,1), opacity .25s; }
+    .promo.aberto .promo-fundo { opacity: 1; }
+    .promo.aberto .promo-card { transform: none; opacity: 1; }
+    .promo-logo { position: absolute; top: -48px; left: 50%; transform: translateX(-50%); width: 96px; height: 96px; border-radius: 50%;
+      box-shadow: 0 0 0 4px #050505, 0 8px 30px rgba(212,0,0,.6); }
+    .promo-x { position: absolute; top: 10px; right: 12px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(255,255,255,.08);
+      color: #fff; font-size: 24px; line-height: 1; cursor: pointer; }
+    .promo-x:hover { background: rgba(255,255,255,.18); }
+    .promo-titulo { margin: 0; font-family: 'Montserrat', sans-serif; font-weight: 900; font-style: italic; text-transform: uppercase;
+      color: #fff; font-size: 52px; line-height: 1; letter-spacing: -1px; }
+    .promo-faixa { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 10px auto 0; padding: 8px 18px; border-radius: 14px;
+      background: linear-gradient(180deg, #ff2a2a, #b30000); box-shadow: 0 8px 26px rgba(212,0,0,.6), inset 0 1px 0 rgba(255,255,255,.3); transform: skewX(-6deg); }
+    .promo-faixa span { color: #ffd400; font-size: 40px; letter-spacing: 0; text-shadow: 0 2px 0 #7a0000; }
+    .promo-apartir { display: flex; align-items: center; gap: 12px; margin: 18px 0 10px; color: #fff; font-family: 'Montserrat', sans-serif;
+      font-weight: 900; font-style: italic; font-size: 18px; text-transform: uppercase; }
+    .promo-apartir::before, .promo-apartir::after { content: ''; flex: 1; height: 3px; border-radius: 3px; background: linear-gradient(90deg, transparent, #ffd400); }
+    .promo-apartir::after { transform: scaleX(-1); }
+    .promo-preco, .preco-grande { display: flex; align-items: flex-start; justify-content: center; font-family: 'Montserrat', sans-serif; font-weight: 900; color: #fff; line-height: .9; }
+    .promo-preco { padding: 14px 10px 18px; border: 3px solid #ffd400; border-radius: 20px; background: #000; box-shadow: inset 0 -6px 0 #d40000; }
+    .promo-preco .rs, .preco-grande .rs { font-size: 26px; font-style: italic; margin: 12px 6px 0 0; }
+    .promo-preco .int, .preco-grande .int { font-size: 86px; letter-spacing: -3px; }
+    .promo-preco .dec, .preco-grande .dec { font-size: 34px; font-style: italic; margin-top: 4px; display: flex; flex-direction: column; align-items: flex-start; }
+    .promo-preco em, .preco-grande em { font-size: 16px; margin-top: 6px; }
+    .promo-cta { display: block; width: 100%; margin-top: 18px; text-align: center; }
+    .promo-depois { margin-top: 10px; border: 0; background: none; color: #9a9a9a; font-size: 14px; text-decoration: underline; cursor: pointer; }
+    @media (max-width: 380px) { .promo-titulo { font-size: 44px; } .promo-faixa span { font-size: 32px; } .promo-preco .int { font-size: 72px; } }
+    @media (prefers-reduced-motion: reduce) { .promo-card, .promo-fundo { transition: none; } }
+
+    /* ---------- PLANOS ---------- */
+    .planos { padding: 5rem 0; background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(212,0,0,.18), transparent 70%), #070707; }
+    .plano-destaque { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; align-items: center; margin: 2.5rem auto 0; max-width: 900px;
+      padding: 28px; border: 3px solid #ffd400; border-radius: 24px; background: linear-gradient(135deg, #1c0000, #050505 60%); box-shadow: 0 0 40px rgba(212,0,0,.35); }
+    .plano-tag { display: inline-block; padding: 6px 12px; border-radius: 999px; background: #d40000; color: #fff; font-family: 'Montserrat', sans-serif;
+      font-weight: 900; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; }
+    .plano-destaque h3 { margin: 12px 0 8px; font-family: 'Montserrat', sans-serif; font-weight: 900; font-style: italic; text-transform: uppercase; font-size: 40px; color: #fff; line-height: 1; }
+    .plano-destaque h3 span { color: #ffd400; }
+    .plano-destaque p { margin: 0; color: #c9c9c9; font-size: 16px; line-height: 1.5; }
+    .plano-destaque-preco { text-align: center; }
+    .plano-destaque-preco small { display: block; color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 900; font-style: italic; text-transform: uppercase; font-size: 14px; margin-bottom: 4px; }
+    .plano-destaque-preco .btn { display: block; margin-top: 14px; width: 100%; text-align: center; }
+    .planos-sub { margin: 3.5rem 0 1.25rem; text-align: center; font-family: 'Montserrat', sans-serif; font-weight: 900; font-style: italic; text-transform: uppercase; font-size: 30px; color: #fff; }
+    .planos-sub span { color: #ffd400; }
+    .extras { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .extra { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 120px; padding: 16px 10px;
+      border: 2px solid #d4af37; border-radius: 16px; background: #0b0b0b; color: #ffd400; text-align: center; }
+    .extra span { color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: .5px; line-height: 1.25; }
+    .combos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .combo { display: grid; grid-template-columns: 150px 1fr; grid-template-rows: 1fr auto; border: 2px solid #d4af37; border-radius: 18px; overflow: hidden;
+      background: linear-gradient(90deg, #0a0a0a 0 150px, #8a0000 150px, #c40000); }
+    .combo-head { grid-row: 1 / 3; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; padding: 14px 10px; text-align: center; }
+    .combo-name { color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 900; font-style: italic; text-transform: uppercase; font-size: 15px; line-height: 1.05; }
+    .combo-name strong { display: block; font-size: 22px; }
+    .combo-price { padding: 6px 12px; border-radius: 10px; background: linear-gradient(180deg, #ff2a2a, #b30000); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 18px; white-space: nowrap; }
+    .combo-itens { list-style: none; margin: 0; padding: 14px 14px 6px 16px; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+    .combo-itens li { position: relative; padding-left: 16px; color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 13px; text-transform: uppercase; }
+    .combo-itens li::before { content: ''; position: absolute; left: 0; top: .45em; width: 8px; height: 8px; border-radius: 50%; background: #ffd400; }
+    .combo-btn { margin: 4px 14px 12px 16px; justify-self: start; color: #ffd400; font-weight: 800; font-size: 13px; text-decoration: none; border-bottom: 1px solid rgba(255,212,0,.5); }
+    .combo-btn:hover { color: #fff; border-color: #fff; }
+
+    /* ---------- PRODUTOS ---------- */
+    .produtos { padding: 5rem 0; background: #050505; }
+    .produtos-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 2.5rem; }
+    .produto { display: flex; flex-direction: column; border: 1px solid #262626; border-radius: 18px; overflow: hidden; background: #0e0e0e; transition: transform .2s ease, border-color .2s ease; }
+    .produto:hover { transform: translateY(-4px); border-color: #d40000; }
+    .produto-img { position: relative; padding-top: 133%; overflow: hidden; }
+    .produto-img img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; object-fit: cover; }
+    .produto-info { display: flex; flex-direction: column; gap: 6px; flex: 1; padding: 14px 16px 16px; }
+    .produto-info h3 { margin: 0; color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 16px; text-transform: uppercase; }
+    .produto-info p { margin: 0; color: #a8a8a8; font-size: 13px; line-height: 1.45; flex: 1; }
+    .produto-btn { margin-top: 8px; color: #ffd400; font-weight: 800; font-size: 13px; text-decoration: none; }
+    .produto-btn:hover { color: #fff; }
+
+    @media (max-width: 900px) {
+      .plano-destaque { grid-template-columns: 1fr; text-align: center; padding: 22px 18px; }
+      .combos { grid-template-columns: 1fr; }
+      .produtos-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .extras { grid-template-columns: repeat(2, 1fr); }
+      .extra { min-height: 104px; }
+      .combo { grid-template-columns: 118px 1fr; background: linear-gradient(90deg, #0a0a0a 0 118px, #8a0000 118px, #c40000); }
+      .combo-name strong { font-size: 19px; }
+      .combo-price { font-size: 15px; padding: 5px 8px; }
+      .combo-itens li { font-size: 12px; }
+      .produtos-grid { gap: 10px; }
+      .produto-info { padding: 10px 12px 12px; }
+      .produto-info h3 { font-size: 13px; }
+      .produto-info p { font-size: 12px; }
+      .plano-destaque h3 { font-size: 32px; }
+    }
+    .site-cta { text-align: center; }
+    /* frase do novo layout na foto da recepção (sempre visível) */
+    .layout-2027 { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 3;
+      white-space: nowrap; padding: 10px 18px; border-radius: 999px; background: #d40000; color: #fff;
+      font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 13px; letter-spacing: 1.5px;
+      text-transform: uppercase; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55); pointer-events: none; }
+    .atmos-main:hover .layout-2027 { opacity: 0; transition: opacity .3s; }
+    /* bloco de agendamento pelo app */
+    .app-box { max-width: 560px; margin: 0 auto; padding: 22px 16px; border-radius: 18px;
+      background: #0d0d0d; border: 1px solid #222; }
+    .app-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .app-head-icon { flex-shrink: 0; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center;
+      background: rgba(212, 0, 0, 0.18); color: #e01b1b; box-shadow: 0 0 24px rgba(212, 0, 0, 0.35); }
+    .app-title { margin: 0; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 18px;
+      text-transform: uppercase; letter-spacing: .5px; color: #fff; line-height: 1.2; }
+    .app-sub { margin: 4px 0 0; font-size: 14px; color: #bdbdbd; line-height: 1.4; }
+    .app-stores { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .app-store { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 18px 12px 14px;
+      border-radius: 14px; background: #161616; border: 1px solid #262626; color: #fff; text-decoration: none;
+      transition: transform .2s ease, border-color .2s ease; }
+    .app-store:hover, .app-store:focus-visible { transform: translateY(-2px); border-color: var(--color-gold, #d4af37); outline: none; }
+    .app-store-logo { margin-bottom: 6px; }
+    .app-store strong { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 16px; }
+    .app-store span { font-size: 13px; color: #a8a8a8; }
+    .app-store .app-store-btn { margin-top: 12px; width: 100%; padding: 12px 6px; border-radius: 10px; background: #222;
+      color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 13px; text-transform: uppercase;
+      text-align: center; letter-spacing: .5px; }
+    .app-store:hover .app-store-btn { background: #e01b1b; }
+    .app-alt { margin: 18px 0 0; text-align: center; font-size: 14px; color: #a8a8a8; }
+    .app-alt a { color: var(--color-gold, #d4af37); font-weight: 700; }
+  </style>
+  <script type="module" crossorigin src="/PG-STREETBARBER/assets/site-DF5gEx_n.js"></script>
+  <link rel="modulepreload" crossorigin href="/PG-STREETBARBER/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="stylesheet" crossorigin href="/PG-STREETBARBER/assets/curso-DBM02D4w.css">
+</head>
+
+<body>
+  <div id="app">
+    <header class="header">
+      <div class="container header-inner">
+        <a href="../" class="logo" style="text-decoration:none; color:#fff;">STB STREET <span>BARBERSHOP</span></a>
+        <nav class="nav">
+          <a href="#time">Time</a>
+          <a href="#barbers">Barbeiros</a>
+          <a href="#clients">Cortes</a>
+          <a href="#planos">Planos</a>
+          <a href="#location">Localização</a>
+          <a href="#agendar" class="btn btn-gold btn-sm">AGENDAR</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero site-hero">
+      <div class="hero-particles" id="heroParticles"></div>
+      <div class="container hero-wrapper">
+        <div class="hero-content">
+          <img class="site-logo hero-badge-anim" src="/PG-STREETBARBER/assets/stb-logo-i5eEB1wK.webp" width="400" height="400" alt="Logo STB">
+          <h1 class="headline hero-headline-anim">STB Street <span class="text-red">Barbershop</span></h1>
+          <p class="subheadline hero-sub-anim">Corte, barba e química feitos por quem leva o ofício a sério. Em Jardim América, Campo Limpo Paulista.</p>
+          <ul class="hero-facts hero-sub-anim">
+            <li><strong>7</strong> barbeiros</li>
+            <li>Seg a Dom</li>
+            <li>Rua Nicaragua, 258</li>
+          </ul>
+          <div class="hero-ctas hero-ctas-anim">
+            <a href="#agendar" class="btn btn-gold btn-pulse">AGENDAR MEU HORÁRIO</a>
+            <a href="#clients" class="btn btn-outline">Ver nossos cortes</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIME STB -->
+    <section id="time" class="time-stb">
+      <div class="container time-grid">
+        <figure class="time-photo reveal-left">
+          <div class="time-photo-frame">
+            <img src="/PG-STREETBARBER/assets/time-stb-peTg83W5.jpg" width="900" height="1506" alt="Time da STB Street Barbershop comemorando as metas com o Henrique" loading="lazy">
+          </div>
+          <span class="time-chip time-chip--top">Meta batida, placa na mão</span>
+          <span class="time-chip time-chip--bottom">Família STB</span>
+        </figure>
+
+        <div class="time-text reveal-right">
+          <span class="time-label">Time completo</span>
+          <h2 class="time-title">Ninguém <span class="text-red">cresce sozinho</span></h2>
+          <p class="time-lead">Por trás de cada cadeira tem um time inteiro: barbeiros, recepção e o Henrique puxando a frente. Aqui meta tem nome e data, e quem bate é comemorado na frente de todo mundo, com placa e presente.</p>
+
+          <ul class="time-metas" aria-label="Metas de faturamento comemoradas pelo time">
+            <li><strong>5K</strong><span>primeira placa</span></li>
+            <li><strong>10K</strong><span>subiu de nível</span></li>
+            <li><strong>15K</strong><span>elite STB</span></li>
+          </ul>
+
+          <ul class="time-stats">
+            <li><strong>7</strong> barbeiros</li>
+            <li><strong>7</strong> dias por semana</li>
+            <li><strong>1</strong> padrão STB</li>
+          </ul>
+
+          <div class="time-ctas">
+            <a href="#barbers" class="btn btn-outline">Conhecer os barbeiros</a>
+            <a href="#agendar" class="btn btn-gold">Agendar com o time →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="barbers" class="barbers">
+      <div class="container">
+        <h2 class="section-title text-center reveal">Nossos <span class="text-red">Barbeiros</span></h2>
+        <p class="section-subtitle reveal" style="margin-bottom:0;">Clique em uma carta para conhecer nosso time
+        </p>
+        <div class="barbers-deck reveal" id="barbersDeck">
+          <!-- Cards injected by main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- RECEPÇÃO -->
+    <section id="recepcao" class="time-stb recepcao">
+      <div class="container time-grid recepcao-grid">
+        <div class="time-text reveal-left">
+          <span class="time-label">Nossa recepção</span>
+          <h2 class="time-title">Kauane <span class="text-red">e Irys</span></h2>
+          <p class="time-lead">Responsáveis por receber nossos clientes com atenção, simpatia e cuidado, proporcionando um atendimento acolhedor e uma experiência agradável desde a chegada até a saída da barbearia.</p>
+          <p class="time-lead">Sempre prontas para ajudar você a encontrar o melhor horário e profissional para seu atendimento.</p>
+          <div class="time-ctas">
+            <a href="https://wa.me/5511955506042?text=Oi!%20Vim%20pelo%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio." class="btn btn-gold" target="_blank" rel="noopener">Falar com a recepção →</a>
+          </div>
+        </div>
+
+        <figure class="time-photo reveal-right">
+          <div class="time-photo-frame recepcao-frame">
+            <img src="/PG-STREETBARBER/assets/recepcao-stb-KRJ8_pKH.jpg" width="900" height="1051" alt="Kauane e Irys na recepção da STB Street Barbershop" loading="lazy">
+          </div>
+          <span class="time-chip time-chip--bottom">Recepção STB</span>
+        </figure>
+      </div>
+    </section>
+
+    <section id="clients" class="clients">
+      <div class="container">
+        <div class="section-label reveal">TRANSFORMAÇÕES REAIS</div>
+        <h2 class="section-title text-center reveal">Nossos <span class="text-red">Cortes</span></h2>
+        <p class="section-subtitle reveal">Trabalhos reais executados pelo time da STB Street Barbershop. Precisão milimétrica, atitude e excelência técnica.</p>
+
+        <div class="client-gallery reveal-stagger">
+          <div class="client-item">
+            <img src="/PG-STREETBARBER/assets/Corte%201%20%20(1)-DOUCkP3W.jpg" alt="Corte Low Fade - STB Street Barbershop" style="object-position: center 40%;">
+            <div class="client-overlay">
+              <span class="client-tag">LOW FADE</span>
+            </div>
+          </div>
+          <div class="client-item">
+            <img src="/PG-STREETBARBER/assets/Corte%201%20%20(2)-TiEhQ1SX.jpg" alt="Corte Mullet Fade - STB Street Barbershop" style="object-position: center 40%;">
+            <div class="client-overlay">
+              <span class="client-tag">MULLET FADE</span>
+            </div>
+          </div>
+          <div class="client-item">
+            <img src="/PG-STREETBARBER/assets/Corte%201%20%20(3)-CuLSbVE-.jpg" alt="Corte Taper Fade Americano - STB Street Barbershop" style="object-position: center 40%;">
+            <div class="client-overlay">
+              <span class="client-tag">TAPER AMERICANO</span>
+            </div>
+          </div>
+          <div class="client-item">
+            <img src="/PG-STREETBARBER/assets/Corte%201%20%20(4)-CyN2e85q.jpg" alt="Corte Scumbag Boogie - STB Street Barbershop" style="object-position: center 35%;">
+            <div class="client-overlay">
+              <span class="client-tag">SCUMBAG BOOGIE</span>
+            </div>
+          </div>
+          <div class="client-item">
+            <img src="/PG-STREETBARBER/assets/Corte%201%20%20(5)-DvVP2X7y.jpg" alt="Corte Trança Nagô e Freestyle - STB Street Barbershop" style="object-position: center 40%;">
+            <div class="client-overlay">
+              <span class="client-tag">FREESTYLE & TRANÇAS</span>
+            </div>
+          </div>
+          <div class="client-item">
+            <img src="/PG-STREETBARBER/assets/Corte%201%20%20(6)-D_RNaS_V.jpg" alt="Corte Tribal Waves Freestyle - STB Street Barbershop" style="object-position: center 40%;">
+            <div class="client-overlay">
+              <span class="client-tag">TRIBAL FREESTYLE</span>
+            </div>
+          </div>
+          <div class="client-item">
+            <img src="/PG-STREETBARBER/assets/Corte%201%20%20(7)-BZ3ZLSTu.jpg" alt="Corte Geométrico na Nuca - STB Street Barbershop" style="object-position: center 45%;">
+            <div class="client-overlay">
+              <span class="client-tag">DESIGN NA NUCA</span>
+            </div>
+          </div>
+          <div class="client-item">
+            <img src="/PG-STREETBARBER/assets/Corte%201%20%20(8)-CUaG2kPf.jpg" alt="Corte Curly Mullet Fade - STB Street Barbershop" style="object-position: center 40%;">
+            <div class="client-overlay">
+              <span class="client-tag">CURLY FADE</span>
+            </div>
+          </div>
+          <div class="client-item">
+            <img src="/PG-STREETBARBER/assets/Corte%201%20%20(9)-QrgcEraz.jpg" alt="Nevou platinado - STB Street Barbershop" style="object-position: center 40%;">
+            <div class="client-overlay">
+              <span class="client-tag">NEVOU</span>
+            </div>
+          </div>
+          <div class="client-item">
+            <img src="/PG-STREETBARBER/assets/Corte%201%20%20(10)-d7cMd2MA.jpg" alt="Luzes - STB Street Barbershop" style="object-position: center 60%;">
+            <div class="client-overlay">
+              <span class="client-tag">LUZES</span>
+            </div>
+          </div>
+          <div class="client-item">
+            <img src="/PG-STREETBARBER/assets/Corte%201%20%20(11)-D5EtXAew.jpg" alt="Cabelo e barba - STB Street Barbershop" style="object-position: center 55%;">
+            <div class="client-overlay">
+              <span class="client-tag">CABELO + BARBA</span>
+            </div>
+          </div>
+          <div class="client-item">
+            <img src="/PG-STREETBARBER/assets/Corte%201%20%20(12)-CmsiG6gB.jpg" alt="Mullet - STB Street Barbershop" style="object-position: center 60%;">
+            <div class="client-overlay">
+              <span class="client-tag">MULLET</span>
+            </div>
+          </div>
+          <div class="client-item">
+            <img src="/PG-STREETBARBER/assets/Corte%201%20%20(13)-C5Umkfcc.jpg" alt="Nuca platinada - STB Street Barbershop" style="object-position: center 55%;">
+            <div class="client-overlay">
+              <span class="client-tag">NUCA PLATINADA</span>
+            </div>
+          </div>
+          <div class="client-item">
+            <img src="/PG-STREETBARBER/assets/Corte%201%20%20(14)-BS4vt4ui.jpg" alt="Barba lenhador - STB Street Barbershop" style="object-position: 30% 45%;">
+            <div class="client-overlay">
+              <span class="client-tag">BARBA LENHADOR</span>
+            </div>
+          </div>
+          <div class="client-item">
+            <img src="/PG-STREETBARBER/assets/Corte%201%20%20(15)-N1UwNh5Z.jpg" alt="Luzes com degradê - STB Street Barbershop" style="object-position: center 50%;">
+            <div class="client-overlay">
+              <span class="client-tag">LUZES + DEGRADÊ</span>
+            </div>
+          </div>
+          <div class="client-item">
+            <img src="/PG-STREETBARBER/assets/Corte%201%20%20(16)-CU-C6_WG.jpg" alt="Mullet texturizado - STB Street Barbershop" style="object-position: center 55%;">
+            <div class="client-overlay">
+              <span class="client-tag">MULLET TEXTURIZADO</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CORTES KIDS -->
+        <div class="kids-head reveal">
+          <span class="kids-badge">Cortes Kids</span>
+          <h3 class="subsection-title text-center">Estilo desde <span class="text-red">pequeno</span></h3>
+          <p class="section-subtitle text-center">Paciência, capa de herói e o mesmo capricho de sempre. Pode trazer a criançada.</p>
+        </div>
+        <div class="client-gallery reveal-stagger kids-gallery">
+          <div class="client-item">
+            <img src="/PG-STREETBARBER/assets/kids-1-vermelho-Bco43BOA.jpg" alt="Corte infantil social - STB Street Barbershop" style="object-position: 35% 60%;">
+            <div class="client-overlay">
+              <span class="client-tag">SOCIAL KIDS</span>
+            </div>
+          </div>
+          <div class="client-item">
+            <img src="/PG-STREETBARBER/assets/kids-2-vermelho-CQGe5pGR.jpg" alt="Corte infantil cacheado com degradê - STB Street Barbershop" style="object-position: 65% 45%;">
+            <div class="client-overlay">
+              <span class="client-tag">CACHEADO + FADE</span>
+            </div>
+          </div>
+          <div class="client-item">
+            <img src="/PG-STREETBARBER/assets/kids-3-OwFUxU0b.jpg" alt="Corte infantil com desenho - STB Street Barbershop" style="object-position: center 45%;">
+            <div class="client-overlay">
+              <span class="client-tag">DESENHO NA LATERAL</span>
+            </div>
+          </div>
+          <div class="client-item">
+            <img src="/PG-STREETBARBER/assets/kids-4-Ivn17FWy.jpg" alt="Corte infantil mullet com risco - STB Street Barbershop" style="object-position: center 40%;">
+            <div class="client-overlay">
+              <span class="client-tag">MULLET + RISCO</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANOS -->
+    <section id="planos" class="planos">
+      <div class="container">
+        <div class="section-label reveal">PLANOS E COMBOS</div>
+        <h2 class="section-title text-center reveal">Escolha o seu <span class="text-red">plano</span></h2>
+
+        <div class="plano-destaque reveal">
+          <div class="plano-destaque-txt">
+            <span class="plano-tag">Assinatura mensal</span>
+            <h3>Corte <span>ilimitado</span></h3>
+            <p>Corta quantas vezes quiser no mês, sem pagar a cada visita. Cabelo sempre na régua.</p>
+          </div>
+          <div class="plano-destaque-preco">
+            <small>a partir de</small>
+            <div class="preco-grande"><span class="rs">R$</span><span class="int">89</span><span class="dec">,99<em>/mês</em></span></div>
+            <a class="btn btn-gold" href="https://wa.me/5511955506042?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20assinar%20o%20Corte%20Ilimitado." target="_blank" rel="noopener">Quero assinar →</a>
+          </div>
+        </div>
+
+        <h3 class="planos-sub reveal">Serviços <span>extras</span></h3>
+        <ul class="extras reveal">
+            <li class="extra"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14c4-5 12-6 18-2"/><path d="M5 12.5c3-2.5 9-3 13-.5"/></svg><span>Sobrancelha</span></li>
+            <li class="extra"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3c0 5-3 8-3 11a3 3 0 0 0 3 3h1"/><path d="M14 17h4a2 2 0 0 0 2-2v-1h-6v1a2 2 0 0 0 0 2z"/><path d="m17 14 3-6"/></svg><span>Depilação de nariz com cera</span></li>
+            <li class="extra"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9a5 5 0 0 1 10 0c0 3-3 4-3 7a3 3 0 0 1-6 0"/><path d="M10 9a2 2 0 0 1 4 0"/><path d="m18 14 3-6"/></svg><span>Depilação de orelha com cera</span></li>
+            <li class="extra"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9"/><path d="M12 9c0-3 2-5 5-6"/><path d="M5 21h14"/><path d="m18 9 1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></svg><span>Selagem</span></li>
+            <li class="extra"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15h14l4-3-4-3H3z"/><path d="M8 6c0-1 1-1 1-2M12 6c0-1 1-1 1-2"/><path d="M3 18h12"/></svg><span>Progressiva</span></li>
+            <li class="extra"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s5 6 5 10a5 5 0 0 1-10 0c0-4 5-10 5-10z"/><path d="M4 20c2 1 14 1 16 0"/></svg><span>Hidratação</span></li>
+            <li class="extra"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c0-6 3-10 8-10s7 4 7 9"/><path d="M5 15c2-3 5-4 8-4s5 1 7 3"/><path d="m4 5 1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></svg><span>Platinado</span></li>
+            <li class="extra"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8c5-4 11 2 16-2"/><path d="M4 13c5-4 11 2 16-2"/><path d="M4 18c5-4 11 2 16-2"/></svg><span>Luzes</span></li>
+            <li class="extra"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="12" width="16" height="7" rx="1"/><path d="M4 15h16"/><path d="m12 3 1 2.5 2.5 1-2.5 1L12 10l-1-2.5L8.5 6.5l2.5-1z"/></svg><span>Limpeza de pele</span></li>
+        </ul>
+
+        <h3 class="planos-sub reveal">Combos <span>Street</span></h3>
+        <ul class="combos reveal">
+            <li class="combo">
+              <div class="combo-head">
+                <span class="combo-name">Combo<strong>Street 1</strong></span>
+                <span class="combo-price">R$ 80,00</span>
+              </div>
+              <ul class="combo-itens"><li>Corte</li><li>Pigmentação</li><li>Sobrancelha</li></ul>
+              <a class="combo-btn" href="https://wa.me/5511955506042?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20o%20Combo%20Street%201." target="_blank" rel="noopener">Quero esse combo</a>
+            </li>
+            <li class="combo">
+              <div class="combo-head">
+                <span class="combo-name">Combo<strong>Street 2</strong></span>
+                <span class="combo-price">R$ 130,00</span>
+              </div>
+              <ul class="combo-itens"><li>Corte</li><li>Hidratação</li><li>Limpeza de pele</li><li>Sobrancelha</li></ul>
+              <a class="combo-btn" href="https://wa.me/5511955506042?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20o%20Combo%20Street%202." target="_blank" rel="noopener">Quero esse combo</a>
+            </li>
+            <li class="combo">
+              <div class="combo-head">
+                <span class="combo-name">Combo<strong>Street 3</strong></span>
+                <span class="combo-price">R$ 140,00</span>
+              </div>
+              <ul class="combo-itens"><li>Corte</li><li>Penteado</li><li>Sobrancelha</li><li>Selagem</li></ul>
+              <a class="combo-btn" href="https://wa.me/5511955506042?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20o%20Combo%20Street%203." target="_blank" rel="noopener">Quero esse combo</a>
+            </li>
+            <li class="combo">
+              <div class="combo-head">
+                <span class="combo-name">Combo<strong>Street 4</strong></span>
+                <span class="combo-price">R$ 99,99</span>
+              </div>
+              <ul class="combo-itens"><li>Corte</li><li>Depilação nasal</li><li>Sobrancelha</li><li>Hidratação</li></ul>
+              <a class="combo-btn" href="https://wa.me/5511955506042?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20o%20Combo%20Street%204." target="_blank" rel="noopener">Quero esse combo</a>
+            </li>
+            <li class="combo">
+              <div class="combo-head">
+                <span class="combo-name">Combo<strong>Street 5</strong></span>
+                <span class="combo-price">R$ 160,00</span>
+              </div>
+              <ul class="combo-itens"><li>Corte &amp; barba</li><li>Sobrancelha</li><li>Limpeza de pele</li><li>Depilação nasal</li></ul>
+              <a class="combo-btn" href="https://wa.me/5511955506042?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20o%20Combo%20Street%205." target="_blank" rel="noopener">Quero esse combo</a>
+            </li>
+            <li class="combo">
+              <div class="combo-head">
+                <span class="combo-name">Combo<strong>Street 6</strong></span>
+                <span class="combo-price">R$ 135,00</span>
+              </div>
+              <ul class="combo-itens"><li>Barba</li><li>Limpeza de pele</li><li>Depilação nasal</li><li>Sobrancelha</li></ul>
+              <a class="combo-btn" href="https://wa.me/5511955506042?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20o%20Combo%20Street%206." target="_blank" rel="noopener">Quero esse combo</a>
+            </li>
+            <li class="combo">
+              <div class="combo-head">
+                <span class="combo-name">Combo<strong>Street 7</strong></span>
+                <span class="combo-price">R$ 140,00</span>
+              </div>
+              <ul class="combo-itens"><li>Corte</li><li>Selagem</li><li>Sobrancelha</li><li>Depilação nasal</li></ul>
+              <a class="combo-btn" href="https://wa.me/5511955506042?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20o%20Combo%20Street%207." target="_blank" rel="noopener">Quero esse combo</a>
+            </li>
+            <li class="combo">
+              <div class="combo-head">
+                <span class="combo-name">Combo<strong>Street 8</strong></span>
+                <span class="combo-price">R$ 230,00</span>
+              </div>
+              <ul class="combo-itens"><li>Corte &amp; barba</li><li>Selagem</li><li>Limpeza de pele</li><li>Depilação nasal</li><li>Sobrancelha</li></ul>
+              <a class="combo-btn" href="https://wa.me/5511955506042?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20o%20Combo%20Street%208." target="_blank" rel="noopener">Quero esse combo</a>
+            </li>
+            <li class="combo">
+              <div class="combo-head">
+                <span class="combo-name">Combo<strong>Street 9</strong></span>
+                <span class="combo-price">R$ 199,99</span>
+              </div>
+              <ul class="combo-itens"><li>Corte</li><li>Alisamento &amp; hidratação</li><li>Limpeza de pele</li><li>Depilação nasal</li><li>Sobrancelha</li></ul>
+              <a class="combo-btn" href="https://wa.me/5511955506042?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20o%20Combo%20Street%209." target="_blank" rel="noopener">Quero esse combo</a>
+            </li>
+            <li class="combo">
+              <div class="combo-head">
+                <span class="combo-name">Combo<strong>Street 10</strong></span>
+                <span class="combo-price">R$ 115,00</span>
+              </div>
+              <ul class="combo-itens"><li>Corte</li><li>Alisamento</li><li>Sobrancelha</li><li>Depilação nasal</li></ul>
+              <a class="combo-btn" href="https://wa.me/5511955506042?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20o%20Combo%20Street%2010." target="_blank" rel="noopener">Quero esse combo</a>
+            </li>
+        </ul>
+      </div>
+    </section>
+
+
+    <section id="location" class="location">
+      <div class="container">
+        <div class="section-label reveal">VENHA CONHECER</div>
+        <h2 class="section-title text-center reveal">Onde a <span class="text-red">Mágica acontece</span></h2>
+
+        <div class="location-bento-grid">
+          <!-- INFO CARDS -->
+          <div class="location-info-cards reveal-left text-center">
+            <div class="info-card glass-card">
+              <span class="info-card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg></span>
+              <h3>Endereço</h3>
+              <p>Rua Nicaragua, 258<br>Jardim América</p>
+            </div>
+            <div class="info-card glass-card">
+              <span class="info-card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
+                  <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+                  <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
+                  <path d="M10 6h4" />
+                  <path d="M10 10h4" />
+                  <path d="M10 14h4" />
+                  <path d="M10 18h4" />
+                </svg></span>
+              <h3>Cidade</h3>
+              <p>Campo Limpo Paulista<br>CEP: 13231-110</p>
+            </div>
+            <div class="info-card glass-card">
+              <span class="info-card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg></span>
+              <h3>Horários</h3>
+              <p>Seg a Sex: 9h às 19h<br>Sáb: 8h às 18h<br>Dom: 8h30 às 13h</p>
+            </div>
+            <div class="info-card glass-card">
+              <span class="info-card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg></span>
+              <h3>Contato</h3>
+              <p>+55 11 95550-6042</p>
+              <div class="info-card-actions">
+                <a href="https://wa.me/5511955506042" target="_blank" rel="noopener" class="btn btn-gold btn-tiny">Falar
+                  no Whats</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- MAP SIDE -->
+          <div class="location-map-wrap reveal-right">
+            <iframe
+              src="https://www.google.com/maps?q=Rua+Nicaragua,+258,+Jardim+América,+Campo+Limpo+Paulista&output=embed"
+              width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade" title="Localização STB Street Barbershop">
+            </iframe>
+            <div class="map-overlay-badge">MAPA INTERATIVO</div>
+          </div>
+        </div>
+
+        <!-- ATMOSPHERE PHOTOS — INTERACTIVE BENTO GRID -->
+        <div class="atmosphere-section">
+          <h3 class="subsection-title text-center reveal">Nosso Ambiente</h3>
+          <p class="section-subtitle text-center reveal">Um espaço projetado para o seu conforto, estilo e bem-estar.
+          </p>
+
+          <div class="atmosphere-grid bento-atmos reveal-stagger">
+            <!-- RECEPTION & LOUNGE (BIG HERO CARD) -->
+            <div class="atmosphere-item atmos-main">
+              <img src="/PG-STREETBARBER/assets/Recp%C3%A7%C3%A3o%20de%20frente-BjHbktip.jpg" alt="Recepção e Lounge STB Street Barbershop" style="object-position: center center;">
+              <span class="layout-2027">Nosso novo layout para 2027</span>
+              <div class="atmos-overlay">
+                <div class="atmos-content">
+                  <span class="atmos-tag">PROJETO EXCLUSIVO</span>
+                  <h4>Recepção & Lounge STB</h4>
+                  <p>Estilo, disciplina e resultados. Arquitetura moderna pensada para sua experiência premium.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FACHADA (SIDE TOP) -->
+            <div class="atmosphere-item atmos-side-top">
+              <img src="/PG-STREETBARBER/assets/FACHADA%201-Dgbkajof.jpg" alt="Fachada STB Street Barbershop" style="object-position: center 20%;">
+              <div class="atmos-overlay">
+                <div class="atmos-content">
+                  <span class="atmos-tag">FACHADA OFICIAL</span>
+                  <h4>Entrada & Fácil Acesso</h4>
+                  <p>Identidade visual marcante no coração de Jardim América.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- DENTRO DA BARBEARIA (SIDE BOTTOM) -->
+            <div class="atmosphere-item atmos-side-bottom">
+              <img src="/PG-STREETBARBER/assets/DENTRO%20DA%20BARBEARIA-Dh44Gzmx.jpg" alt="Área de Atendimento STB Street Barbershop" style="object-position: center 30%;">
+              <div class="atmos-overlay">
+                <div class="atmos-content">
+                  <span class="atmos-tag">ESTRUTURA COMPLETA</span>
+                  <h4>Bancadas & Conforto</h4>
+                  <p>Espaço climatizado, iluminação em LED e poltronas de espera.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AGENDAMENTO -->
+    <section id="agendar" class="leads">
+      <div class="container">
+        <div class="app-box reveal reveal-scale">
+          <div class="app-head">
+            <span class="app-head-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" />
+                <path d="m9 16 2 2 4-4" />
+              </svg>
+            </span>
+            <div>
+              <h2 class="app-title">Agendamento em segundos</h2>
+              <p class="app-sub">Escolha o serviço, o barbeiro e o horário direto no app.</p>
+            </div>
+          </div>
+
+          <div class="app-stores">
+            <a class="app-store" href="https://apps.apple.com/us/app/streetbarbershop/id6777975523" target="_blank" rel="noopener">
+              <svg class="app-store-logo" width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
+                <path d="M16.37 12.78c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.41-3.66ZM14.1 6.03c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28Z" />
+              </svg>
+              <strong>App Store</strong>
+              <span>iPhone (iOS)</span>
+              <span class="app-store-btn">Baixar app</span>
+            </a>
+            <a class="app-store" href="https://play.google.com/store/apps/details?id=streetbarbershop.bestbarbers.app" target="_blank" rel="noopener">
+              <svg class="app-store-logo" width="40" height="40" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#34d27b" d="M4.2 2.3a1.5 1.5 0 0 0-.5 1.15v17.1c0 .46.2.87.5 1.15L13.9 12 4.2 2.3Z" />
+                <path fill="#2bb673" d="M17.2 8.7 6 2.3l-.1-.05L13.9 12l3.3-3.3Z" />
+                <path fill="#1e9e5f" d="M13.9 12 5.9 19.75l.1-.05 11.2-6.4L13.9 12Z" />
+                <path fill="#40e08a" d="m20.6 10.7-3.4-2L13.9 12l3.3 3.3 3.4-2c1-.6 1-2 0-2.6Z" />
+              </svg>
+              <strong>Google Play</strong>
+              <span>Android</span>
+              <span class="app-store-btn">Baixar app</span>
+            </a>
+          </div>
+
+          <p class="app-alt">Prefere falar com a gente?
+            <a href="https://wa.me/5511955506042?text=Oi!%20Vim%20pelo%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Agendar pelo WhatsApp →</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container">
+        <div class="logo" style="margin-bottom: 1rem;">STB STREET <span>BARBERSHOP</span></div>
+        <p style="color: var(--color-text-muted); margin-bottom:.5rem;">© 2026 STB Street Barbershop · Rua Nicaragua, 258 · Jardim América</p>
+        <p style="color: #555; font-size:.8rem;"><a href="../curso.html" style="color:inherit;">Conheça o Método STB, curso de gestão para barbearia</a></p>
+      </div>
+    </footer>
+  </div>
+  <!-- MODAL: CORTE ILIMITADO (abre ao entrar no site) -->
+  <div class="promo" id="promoModal" role="dialog" aria-modal="true" aria-labelledby="promoTitulo" hidden>
+    <div class="promo-fundo" data-fechar></div>
+    <div class="promo-card">
+      <button class="promo-x" type="button" aria-label="Fechar" data-fechar>&times;</button>
+      <img class="promo-logo" src="/PG-STREETBARBER/assets/stb-logo-i5eEB1wK.webp" width="400" height="400" alt="STB">
+      <h2 class="promo-titulo" id="promoTitulo">Corte
+        <span class="promo-faixa">
+          <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.1 15.9 20 4M15.9 15.9 4 4"/></svg>
+          <span>Ilimitado</span>
+        </span>
+      </h2>
+      <p class="promo-apartir"><span>a partir de</span></p>
+      <div class="promo-preco"><span class="rs">R$</span><span class="int">89</span><span class="dec">,99<em>/mês</em></span></div>
+      <a class="btn btn-gold promo-cta" href="#planos" data-fechar>Quero assinar</a>
+      <button class="promo-depois" type="button" data-fechar>Agora não</button>
+    </div>
+  </div>
+  <script>
+    // Modal do Corte Ilimitado: aparece ao abrir o site (uma vez por visita)
+    (function () {
+      var m = document.getElementById('promoModal');
+      if (!m) return;
+      var visto = false;
+      try { visto = sessionStorage.getItem('stbPromo') === '1'; } catch (e) {}
+      if (visto) return;
+      var antes = null;
+      function esc(e) { if (e.key === 'Escape') fechar(); }
+      function fechar() {
+        m.classList.remove('aberto');
+        document.body.style.overflow = '';
+        setTimeout(function () { m.hidden = true; }, 250);
+        try { sessionStorage.setItem('stbPromo', '1'); } catch (e) {}
+        document.removeEventListener('keydown', esc);
+        if (antes && antes.focus) antes.focus();
+      }
+      m.querySelectorAll('[data-fechar]').forEach(function (el) { el.addEventListener('click', fechar); });
+      setTimeout(function () {
+        antes = document.activeElement;
+        m.hidden = false;
+        document.body.style.overflow = 'hidden';
+        requestAnimationFrame(function () { m.classList.add('aberto'); });
+        document.addEventListener('keydown', esc);
+        m.querySelector('.promo-cta').focus({ preventScroll: true });
+      }, 700);
+    })();
+  </script>
+</body>
+
+</html>
